@@ -10,11 +10,60 @@ const recipes=[
 {id:'chicken',title:'Lemon chicken traybake',desc:'Golden edges, tender potatoes, minimal washing up.',time:45,diet:['gluten-free'],mood:['comfort'],img:'photo-1532550907401-a500c9a57435',ingredients:[[2,'','boneless chicken thighs'],[350,'g','potatoes'],[1,'','lemon'],[2,'cloves','garlic'],[1,'tbsp','olive oil'],[1,'tsp','dried oregano']],steps:['Heat oven to 220°C / 425°F. Cut potatoes into small 2cm pieces and toss with oil, oregano and salt on a tray. Roast for 15 minutes.','Add chicken thighs, crushed garlic and sliced lemon, turning chicken in the tray juices.','Roast for a further 25 minutes, until potatoes are tender and chicken reaches 74°C / 165°F at the thickest point. Rest for 5 minutes before serving.']},
 {id:'salad',title:'Mediterranean crunch salad',desc:'Fresh vegetables, salty feta, a bright lemon finish.',time:15,diet:['vegetarian','gluten-free'],mood:['fresh','quick'],img:'photo-1512621776951-a57141f2eefd',ingredients:[[1,'','cucumber'],[200,'g','cherry tomatoes'],[1,'400g can','chickpeas, drained'],[80,'g','feta'],[1,'','lemon'],[1,'tbsp','olive oil']],steps:['Chop the cucumber and halve the tomatoes. Rinse and drain the chickpeas.','Whisk olive oil with lemon juice, salt and pepper to taste.','Toss vegetables and chickpeas with the dressing, crumble over the feta and serve.']}
 ];
+// Ingredient matching is shared by filtering and the surprise picker.
+function ingredientTokens(value) {
+  const aliases = {scallion:'spring onion',scallions:'spring onion',garbanzo:'chickpea',garbanzos:'chickpea',aubergine:'eggplant',aubergines:'eggplant',courgette:'zucchini',courgettes:'zucchini'};
+  const irregular = {tomatoes:'tomato',potatoes:'potato',leaves:'leaf',loaves:'loaf',berries:'berry'};
+  return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/\bchick\s+peas?\b/g,'chickpea').replace(/\bgarbanzo\s+beans?\b/g,'chickpea')
+    .match(/[a-z]+/g)?.flatMap(word => (aliases[word] || irregular[word] || (word.length>3 && /s$/.test(word) && !/(ss|us|is)$/.test(word) ? word.slice(0,-1) : word)).split(' ')) || [];
+}
+function ingredientTerms(query) {
+  const compounds = new Set(['black bean','white bean','green bean','kidney bean','olive oil','coconut milk','spring onion','curry paste','vegetable stock','chicken stock','tomato paste','peanut butter','black rice','brown rice','white rice','soy sauce','rice noodle','egg noodle','almond milk','oat milk','black pepper','chili powder','garlic powder']);
+  const units = new Set(['g','kg','ml','l','oz','lb','cup','tbsp','tsp','tablespoon','teaspoon']);
+  return String(query || '').split(/[,;\n&+]+|\band\b/i).flatMap(part => {
+    const words = ingredientTokens(part).filter(w=>!units.has(w));
+    // Explicit separators preserve multi-word ingredients as a single phrase.
+    if (/[,;\n&+]|\band\b/i.test(query)) return words.length ? [words] : [];
+    const terms=[];
+    for(let i=0;i<words.length;i++) {
+      if(compounds.has(words[i]+' '+words[i+1])) terms.push([words[i],words[++i]]);
+      else terms.push([words[i]]);
+    }
+    return terms;
+  });
+}
+function includesIngredientPhrase(words, term) {
+  return words.some((_,i)=>term.every((word,j)=>words[i+j]===word));
+}
+function matchesIngredients(recipe, query) {
+  if (!String(query || '').trim()) return true;
+  const terms=ingredientTerms(query);
+  if (!terms.length) return false;
+  const ingredients=recipe.ingredients.map(i=>ingredientTokens(i[2].replace(/\([^)]*\)/g,'').replace(/\bgluten[- ]free\b/gi,'')));
+  return terms.every(term=>ingredients.some(words=>includesIngredientPhrase(words,term)));
+}
+function filterRecipes(list, query, {time=Infinity,diet='all',mood='all',savedIds=null}={}) {
+  return list.filter(r=>(!savedIds||savedIds.has(r.id)) && r.time<=time && (diet==='all'||r.diet.includes(diet)) && (mood==='all'||r.mood.includes(mood)) && matchesIngredients(r,query));
+}
 let favorites;try{favorites=new Set(JSON.parse(localStorage.getItem('dinner-saved')||'[]'))}catch{favorites=new Set()}
 let mood='all',savedOnly=false,currentRecipe=null,servings=2;
 const $=s=>document.querySelector(s);
-function matches(){const words=$('#ingredients').value.toLowerCase().split(/[,\s]+/).filter(Boolean);return recipes.filter(r=>(!savedOnly||favorites.has(r.id))&&r.time<=+$('#time').value&&($('#diet').value==='all'||r.diet.includes($('#diet').value))&&(mood==='all'||r.mood.includes(mood))&&words.every(w=>(r.title+' '+r.ingredients.map(i=>i[2]).join(' ')).toLowerCase().includes(w)))}
-function render(){const list=matches();$('#count').textContent=favorites.size;$('#result-count').textContent=`${list.length} dinner${list.length===1?'':'s'} to discover`;$('#empty').hidden=!!list.length;$('#empty').textContent=savedOnly&&!favorites.size?'Your recipe collection starts here. Tap the heart on a dinner to save it.':'No dinners match just yet. Try another ingredient or reset your filters.';$('#recipes').innerHTML=list.map(r=>`<article class="recipe"><button class="recipe-image" data-open="${r.id}" aria-label="Open ${r.title}"><img src="${photo(r.img)}" alt="${r.title} serving inspiration" loading="lazy"></button><button class="save ${favorites.has(r.id)?'selected':''}" data-save="${r.id}" aria-label="${favorites.has(r.id)?'Unsave':'Save'} ${r.title}" aria-pressed="${favorites.has(r.id)}">${favorites.has(r.id)?'♥':'♡'}</button><div class="recipe-meta"><span>◷ ${r.time} minutes</span><span>· ${r.diet.includes('vegan')?'Plant-based':r.diet.includes('vegetarian')?'Vegetarian':'Everyday favorite'}</span></div><button class="recipe-title" data-open="${r.id}">${r.title}</button><p>${r.desc}</p></article>`).join('')}
+$('#ingredients').placeholder='Ingredients you have: chickpeas, rice…';
+$('#ingredients').setAttribute('aria-label','Ingredients you have');
+$('.filters').insertAdjacentHTML('afterend','<p id="ingredient-help" style="font-size:.875rem;line-height:1.6;color:#666a5e">Separate ingredients with commas. Every item must appear in the recipe; other ingredients may still be needed.</p>');
+$('#ingredients').setAttribute('aria-describedby','ingredient-help');
+$('#ingredient-help').insertAdjacentHTML('afterend','<p id="web-search-row" hidden><a id="web-recipe-search" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:600">Search the web for these ingredients</a><span style="display:block;font-size:.875rem;margin-top:6px">Opens Google recipe results. Check each recipe’s ingredients and dietary suitability.</span></p>');
+function updateWebSearch(){
+  const input=$('#ingredients').value.trim();
+  $('#web-search-row').hidden=!ingredientTerms(input).length;
+  const diet=$('#diet').value==='all'?'':$('#diet').value;
+  const time=+$('#time').value<99?`${$('#time').value} minute`:'';
+  $('#web-recipe-search').href='https://www.google.com/search?'+new URLSearchParams({q:[input,diet,time,'dinner recipes'].filter(Boolean).join(' ')});
+}
+
+function matches(){return filterRecipes(recipes,$('#ingredients').value,{time:+$('#time').value,diet:$('#diet').value,mood,savedIds:savedOnly?favorites:null})}
+function render(){updateWebSearch();const list=matches();$('#count').textContent=favorites.size;$('#result-count').textContent=`${list.length} dinner${list.length===1?'':'s'} to discover`;$('#empty').hidden=!!list.length;$('#empty').textContent=savedOnly&&!favorites.size?'Your recipe collection starts here. Tap the heart on a dinner to save it.':'No recipes match all your ingredients and filters. Try fewer ingredients or reset your filters.';$('#recipes').innerHTML=list.map(r=>`<article class="recipe"><button class="recipe-image" data-open="${r.id}" aria-label="Open ${r.title}"><img src="${photo(r.img)}" alt="${r.title} serving inspiration" loading="lazy"></button><button class="save ${favorites.has(r.id)?'selected':''}" data-save="${r.id}" aria-label="${favorites.has(r.id)?'Unsave':'Save'} ${r.title}" aria-pressed="${favorites.has(r.id)}">${favorites.has(r.id)?'♥':'♡'}</button><div class="recipe-meta"><span>◷ ${r.time} minutes</span><span>· ${r.diet.includes('vegan')?'Plant-based':r.diet.includes('vegetarian')?'Vegetarian':'Everyday favorite'}</span></div><button class="recipe-title" data-open="${r.id}">${r.title}</button><p>${r.desc}</p></article>`).join('')}
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
 function save(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('dinner-saved',JSON.stringify([...favorites]))}catch{toast('Saved for this visit. Browser storage is unavailable.')}render();if(currentRecipe)detail()}
 function quantity(n){return Math.round(n*servings/2*100)/100}
