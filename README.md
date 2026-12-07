@@ -2,7 +2,9 @@
 
 A buildless dinner inspiration site with recipe filters, saved recipes, and serving adjustments.
 
-Live site: https://dinner-tonight-kitchen.mark-hickok-2405.chatgpt.site/
+Live site: https://dinner-tonight-gamma.vercel.app/
+
+Original Sites version: https://dinner-tonight-kitchen.mark-hickok-2405.chatgpt.site/
 
 Instagram: https://www.instagram.com/sharyu.chef/
 
@@ -16,6 +18,10 @@ The site links to @sharyu.chef and embeds three selected public Instagram posts.
 
 ## Hosting
 
-`.openai/hosting.json` identifies the existing Sites deployment. GitHub is a source copy; pushing to this repository does not automatically deploy the live Site. Publish changes through Sites.
+The Vercel project is connected to this GitHub repository. Push changes to `main` to update the production site automatically. Other branches receive preview deployments. `vercel.json` serves `dist` directly without an install or build step.
+
+Edit `dist/index.html`, `dist/style.css`, or `dist/app.js`, commit, and push to `main`. Check the Vercel deployment status before expecting the live page to update.
+
+`.openai/hosting.json` identifies the original Sites deployment. The original `chatgpt.site` URL is separate and does not update from GitHub pushes.
 
 Recipe favorites are stored in the visitor’s browser. Recipe imagery is loaded from Unsplash; fonts from Google Fonts.
