@@ -1,5 +1,5 @@
 // TheMealDB production key stays in Vercel's server environment.
-const BASE='https://www.themealdb.com/api/json/v1/';
+const BASE='https://www.themealdb.com/api/json/v2/';
 let ingredientCache=null;
 const words=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z]+/g)||[];
 function normalize(value){return words(value).join(' ').replace(/\bgarbanzo beans?\b/g,'chickpeas').replace(/\bchick peas?\b/g,'chickpeas').replace(/\bscallions?\b/g,'spring onions').replace(/\baubergines?\b/g,'eggplant').replace(/\bcourgettes?\b/g,'zucchini').split(' ').map(w=>({tomatoes:'tomato',potatoes:'potato',leaves:'leaf'}[w]||((w.length>3&&/s$/.test(w)&&!/(ss|us|is)$/.test(w))?w.slice(0,-1):w))).join(' ');}
@@ -15,7 +15,7 @@ async function getData(endpoint,key,fetcher){
  const response=await fetcher(BASE+encodeURIComponent(key)+'/'+endpoint,{signal:AbortSignal.timeout(12000)});
  if(!response.ok){const error=new Error('provider unavailable');error.code=[401,403].includes(response.status)?'provider_auth':'provider_http';error.status=response.status;throw error;}
  let data;try{data=await response.json();}catch{const error=new Error('invalid response');error.code='provider_format';throw error;}
- if(!data||!('meals'in data)){const error=new Error('invalid response');error.code='provider_format';throw error;}return data.meals||[];
+ if(!data||!('meals'in data)){const error=new Error('invalid response');error.code='provider_format';throw error;}if(data.meals!==null&&!Array.isArray(data.meals)){const error=new Error('invalid recipe data');error.code='provider_format';throw error;}return data.meals||[];
 }
 async function searchRecipes(query,{key,fetcher=fetch}={}){
  const terms=parseIngredients(query);
