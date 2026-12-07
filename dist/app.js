@@ -63,7 +63,9 @@ function updateWebSearch(){
 }
 
 function matches(){return filterRecipes(recipes,$('#ingredients').value,{time:+$('#time').value,diet:$('#diet').value,mood,savedIds:savedOnly?favorites:null})}
-function render(){updateWebSearch();const list=matches();$('#count').textContent=favorites.size;$('#result-count').textContent=`${list.length} dinner${list.length===1?'':'s'} to discover`;$('#empty').hidden=!!list.length;$('#empty').textContent=savedOnly&&!favorites.size?'Your recipe collection starts here. Tap the heart on a dinner to save it.':'No recipes match all your ingredients and filters. Try fewer ingredients or reset your filters.';$('#recipes').innerHTML=list.map(r=>`<article class="recipe"><button class="recipe-image" data-open="${r.id}" aria-label="Open ${r.title}"><img src="${photo(r.img)}" alt="${r.title} serving inspiration" loading="lazy"></button><button class="save ${favorites.has(r.id)?'selected':''}" data-save="${r.id}" aria-label="${favorites.has(r.id)?'Unsave':'Save'} ${r.title}" aria-pressed="${favorites.has(r.id)}">${favorites.has(r.id)?'♥':'♡'}</button><div class="recipe-meta"><span>◷ ${r.time} minutes</span><span>· ${r.diet.includes('vegan')?'Plant-based':r.diet.includes('vegetarian')?'Vegetarian':'Everyday favorite'}</span></div><button class="recipe-title" data-open="${r.id}">${r.title}</button><p>${r.desc}</p></article>`).join('')}
+let onlineAbort=null;
+let onlineSequence=0;
+function render(){clearOnlineSearch();updateWebSearch();const list=matches();$('#count').textContent=favorites.size;$('#result-count').textContent=`${list.length} dinner${list.length===1?'':'s'} to discover`;$('#empty').hidden=!!list.length;$('#empty').textContent=savedOnly&&!favorites.size?'Your recipe collection starts here. Tap the heart on a dinner to save it.':'No recipes match all your ingredients and filters. Try fewer ingredients or reset your filters.';$('#recipes').innerHTML=list.map(r=>`<article class="recipe"><button class="recipe-image" data-open="${r.id}" aria-label="Open ${r.title}"><img src="${photo(r.img)}" alt="${r.title} serving inspiration" loading="lazy"></button><button class="save ${favorites.has(r.id)?'selected':''}" data-save="${r.id}" aria-label="${favorites.has(r.id)?'Unsave':'Save'} ${r.title}" aria-pressed="${favorites.has(r.id)}">${favorites.has(r.id)?'♥':'♡'}</button><div class="recipe-meta"><span>◷ ${r.time} minutes</span><span>· ${r.diet.includes('vegan')?'Plant-based':r.diet.includes('vegetarian')?'Vegetarian':'Everyday favorite'}</span></div><button class="recipe-title" data-open="${r.id}">${r.title}</button><p>${r.desc}</p></article>`).join('')}
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
 function save(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('dinner-saved',JSON.stringify([...favorites]))}catch{toast('Saved for this visit. Browser storage is unavailable.')}render();if(currentRecipe)detail()}
 function quantity(n){return Math.round(n*servings/2*100)/100}
@@ -75,3 +77,55 @@ $('#moods').onclick=e=>{const b=e.target.closest('[data-mood]');if(!b)return;moo
 function reset(){mood='all';$('#ingredients').value='';$('#time').value='99';$('#diet').value='all';$('#moods').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.mood==='all'));render()}
 $('#reset').onclick=reset;function view(saved){savedOnly=saved;$('#list-title').textContent=saved?'Your saved recipes':'What are you in the mood for?';$('#browse').classList.toggle('nav-active',!saved);$('#saved').classList.toggle('nav-active',saved);reset();$('#finder').scrollIntoView({behavior:'smooth'})}$('#saved').onclick=()=>view(true);$('#browse').onclick=()=>view(false);
 let lastPick;$('#surprise').onclick=()=>{let list=matches();if(!list.length){toast('No matches yet. Try resetting your filters.');$('#finder').scrollIntoView();return}if(list.length>1)list=list.filter(r=>r.id!==lastPick);const pick=list[Math.floor(Math.random()*list.length)];lastPick=pick.id;open(pick.id)};render();
+// Live recipe search is enabled only after production API access is configured.
+function clearOnlineSearch(){
+  onlineSequence++;
+  if(onlineAbort)onlineAbort.abort();
+  onlineAbort=null;
+  const results=$('#online-results'),status=$('#online-status'),button=$('#find-online');
+  if(results)results.replaceChildren();
+  if(status)status.textContent='';
+  if(button){button.disabled=false;button.textContent='Find more recipes online';}
+}
+function onlineElement(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
+function showOnlineRecipe(meal){
+  const article=onlineElement('article');article.className='recipe';
+  if(meal.image){const img=onlineElement('img');img.src=meal.image;img.alt=meal.title;img.loading='lazy';img.style.cssText='width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:5px';article.append(img);}
+  const title=onlineElement('h3',meal.title);title.style.cssText='font:500 1.5rem Georgia,serif;margin:16px 0 10px';article.append(title);
+  article.append(onlineElement('p','Cooking time and dietary suitability are not verified. Other ingredients may be needed.'));
+  const details=onlineElement('details');details.style.marginTop='12px';details.append(onlineElement('summary','Ingredients and method'));
+  const list=onlineElement('ul');for(const item of meal.ingredients)list.append(onlineElement('li',[item.measure,item.name].filter(Boolean).join(' ')));details.append(list);
+  const instructions=onlineElement('p',meal.instructions);instructions.style.cssText='white-space:pre-wrap;line-height:1.7';details.append(instructions);article.append(details);
+  const source=onlineElement('a','Recipe and image: TheMealDB');source.href=meal.url;source.target='_blank';source.rel='noopener noreferrer';source.style.cssText='display:inline-block;margin-top:15px;color:var(--red)';article.append(source);
+  return article;
+}
+async function findOnlineRecipes(){
+  clearOnlineSearch();
+  const query=$('#ingredients').value.trim(),status=$('#online-status'),button=$('#find-online');
+  if(!ingredientTerms(query).length){status.textContent='Enter ingredients first, separated by commas.';return;}
+  if(+$('#time').value<99||$('#diet').value!=='all'||mood!=='all'||savedOnly){
+    status.textContent='Online recipes do not include verified time, dietary, or mood information. Choose Any time, Anything goes, All the good stuff, and Find your dinner to search online.';return;
+  }
+  const sequence=onlineSequence;onlineAbort=new AbortController();
+  button.disabled=true;button.textContent='Finding recipes…';status.textContent='Checking online recipe ingredient lists…';
+  try{
+    const response=await fetch('/api/recipes?'+new URLSearchParams({q:query}),{signal:onlineAbort.signal});
+    const data=await response.json();if(!response.ok)throw new Error(data.error||'Online recipe search is unavailable.');
+    if(sequence!==onlineSequence)return;
+    const matches=(data.recipes||[]).filter(meal=>matchesIngredients({ingredients:meal.ingredients.map(i=>[1,'',i.name])},query));
+    $('#online-results').replaceChildren(...matches.map(showOnlineRecipe));
+    status.textContent=matches.length?`${matches.length} online recipe${matches.length===1?'':'s'} containing all listed ingredients. Review the full ingredient lists before cooking.`:'No matches found in the online recipes checked. Try fewer ingredients.';
+    if(data.limited)status.textContent+=' This search checked a limited selection of recipes.';
+  }catch(error){if(sequence===onlineSequence&&error.name!=='AbortError')status.textContent=error.message||'Online search failed. Please try again.';}
+  finally{if(sequence===onlineSequence){onlineAbort=null;button.disabled=false;button.textContent='Find more recipes online';}}
+}
+function setupOnlineSearch(){
+  const section=onlineElement('section');section.id='online-search';section.hidden=true;section.style.marginTop='32px';
+  section.append(onlineElement('h2','More recipes from the web'));
+  const intro=onlineElement('p','Search TheMealDB by ingredients. Separate items with commas; results appear here.');intro.style.lineHeight='1.6';section.append(intro);
+  const button=onlineElement('button','Find more recipes online');button.id='find-online';button.className='primary';button.onclick=findOnlineRecipes;section.append(button);
+  const status=onlineElement('p');status.id='online-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.style.lineHeight='1.6';section.append(status);
+  const results=onlineElement('div');results.id='online-results';results.className='recipes';section.append(results);$('#finder').append(section);
+  fetch('/api/recipes?status=1').then(r=>r.ok?r.json():null).then(data=>{if(data&&data.enabled)section.hidden=false;}).catch(()=>{});
+}
+setupOnlineSearch();
