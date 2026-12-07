@@ -13,8 +13,9 @@ function convertMeal(meal){
 }
 async function getData(endpoint,key,fetcher){
  const response=await fetcher(BASE+encodeURIComponent(key)+'/'+endpoint,{signal:AbortSignal.timeout(12000)});
- if(!response.ok)throw new Error('provider unavailable');
- const data=await response.json();if(!data||!('meals'in data))throw new Error('invalid response');return data.meals||[];
+ if(!response.ok){const error=new Error('provider unavailable');error.code=[401,403].includes(response.status)?'provider_auth':'provider_http';throw error;}
+ let data;try{data=await response.json();}catch{const error=new Error('invalid response');error.code='provider_format';throw error;}
+ if(!data||!('meals'in data)){const error=new Error('invalid response');error.code='provider_format';throw error;}return data.meals||[];
 }
 async function searchRecipes(query,{key,fetcher=fetch}={}){
  const terms=parseIngredients(query);
@@ -42,14 +43,14 @@ async function searchRecipes(query,{key,fetcher=fetch}={}){
 async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({error:'Method not allowed'});}
- const key=process.env.MEALDB_API_KEY;
+ const key=process.env.MEALDB_API_KEY?.trim();
  const enabled=Boolean(key&&key!=='1');
  if(req.query.status==='1')return res.status(200).json({enabled});
  if(!enabled)return res.status(503).json({error:'Online recipe search is not available yet. Please try again later.'});
  const query=typeof req.query.q==='string'?req.query.q:'';
  if(!query.trim()||query.length>250||parseIngredients(query).length>6)return res.status(400).json({error:'Enter one to six ingredients, separated by commas.'});
  try{const result=await searchRecipes(query,{key});res.setHeader('Cache-Control','public, s-maxage=3600, stale-while-revalidate=300');return res.status(200).json(result);}
- catch{return res.status(502).json({error:'The recipe service is unavailable. Please try again.'});}
+ catch(error){const code=error.code||(['TimeoutError','AbortError'].includes(error.name)?'provider_timeout':'provider_connection');return res.status(502).json({error:'The recipe service is unavailable. Please try again.',code});}
 }
 module.exports=handler;
 module.exports.searchRecipes=searchRecipes;
