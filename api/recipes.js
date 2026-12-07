@@ -13,7 +13,7 @@ function convertMeal(meal){
 }
 async function getData(endpoint,key,fetcher){
  const response=await fetcher(BASE+encodeURIComponent(key)+'/'+endpoint,{signal:AbortSignal.timeout(12000)});
- if(!response.ok){const error=new Error('provider unavailable');error.code=[401,403].includes(response.status)?'provider_auth':'provider_http';throw error;}
+ if(!response.ok){const error=new Error('provider unavailable');error.code=[401,403].includes(response.status)?'provider_auth':'provider_http';error.status=response.status;throw error;}
  let data;try{data=await response.json();}catch{const error=new Error('invalid response');error.code='provider_format';throw error;}
  if(!data||!('meals'in data)){const error=new Error('invalid response');error.code='provider_format';throw error;}return data.meals||[];
 }
@@ -50,7 +50,7 @@ async function handler(req,res){
  const query=typeof req.query.q==='string'?req.query.q:'';
  if(!query.trim()||query.length>250||parseIngredients(query).length>6)return res.status(400).json({error:'Enter one to six ingredients, separated by commas.'});
  try{const result=await searchRecipes(query,{key});res.setHeader('Cache-Control','public, s-maxage=3600, stale-while-revalidate=300');return res.status(200).json(result);}
- catch(error){const code=error.code||(['TimeoutError','AbortError'].includes(error.name)?'provider_timeout':'provider_connection');return res.status(502).json({error:'The recipe service is unavailable. Please try again.',code});}
+ catch(error){const code=error.code||(['TimeoutError','AbortError'].includes(error.name)?'provider_timeout':'provider_connection');return res.status(502).json({error:'The recipe service is unavailable. Please try again.',code,...(error.status?{providerStatus:error.status}:{})});}
 }
 module.exports=handler;
 module.exports.searchRecipes=searchRecipes;
