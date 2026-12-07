@@ -20,3 +20,8 @@ test('status reports disabled without a production key; no key is returned',asyn
 });
 test('authentication failures are identified without returning provider URLs',async()=>{await assert.rejects(api.searchRecipes('rice',{key:'test-auth',fetcher:async()=>({ok:false,status:403})}),e=>e.code==='provider_auth'&&!e.message.includes('test-auth'));});
 test('non-JSON provider errors are identified without revealing response contents',async()=>{await assert.rejects(api.searchRecipes('rice',{key:'test-format',fetcher:async()=>({ok:true,json:async()=>{throw new Error('private provider response');}})}),e=>e.code==='provider_format'&&!e.message.includes('private'));});
+
+test('unreachable provider does not advertise an available online search',async()=>{
+ const previous=process.env.MEALDB_API_KEY,originalFetch=global.fetch;process.env.MEALDB_API_KEY='fixture-production';global.fetch=async()=>({ok:false,status:404});
+ try{let body;const res={setHeader(){},status(code){this.code=code;return this;},json(value){body=value;}};await api({method:'GET',query:{status:'1'}},res);assert.equal(body.enabled,false);assert.equal(body.providerStatus,404);assert.equal(JSON.stringify(body).includes('fixture-production'),false);}finally{global.fetch=originalFetch;if(previous===undefined)delete process.env.MEALDB_API_KEY;else process.env.MEALDB_API_KEY=previous;}
+});
