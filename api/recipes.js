@@ -45,7 +45,14 @@ async function handler(req,res){
  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({error:'Method not allowed'});}
  const key=process.env.MEALDB_API_KEY?.trim();
  const enabled=Boolean(key&&key!=='1');
- if(req.query.status==='1')return res.status(200).json({enabled});
+ if(req.query.status==='1'){
+  if(!enabled)return res.status(200).json({enabled:false});
+  try{
+   const entries=await getData('list.php?i=list',key,fetch);
+   ingredientCache={key,expires:Date.now()+3600000,entries};
+   return res.status(200).json({enabled:true});
+  }catch(error){return res.status(200).json({enabled:false,code:error.code||'provider_connection',...(error.status?{providerStatus:error.status}:{})});}
+ }
  if(!enabled)return res.status(503).json({error:'Online recipe search is not available yet. Please try again later.'});
  const query=typeof req.query.q==='string'?req.query.q:'';
  if(!query.trim()||query.length>250||parseIngredients(query).length>6)return res.status(400).json({error:'Enter one to six ingredients, separated by commas.'});
