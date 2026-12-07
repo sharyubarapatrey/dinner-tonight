@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node --check dist/app.js && node --test tests/ingredient-matching.test.cjs",
+  "buildCommand": "node --check dist/app.js && node --check api/recipes.js && node --test tests/*.test.cjs",
   "installCommand": "",
   "outputDirectory": "dist"
 }
