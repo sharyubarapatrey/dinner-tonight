@@ -63,9 +63,10 @@ function updateWebSearch(){
 }
 
 function matches(){return filterRecipes(recipes,$('#ingredients').value,{time:+$('#time').value,diet:$('#diet').value,mood,savedIds:savedOnly?favorites:null})}
+let webTimer=null,webAbort=null,webSequence=0,webReady=false;
 let onlineAbort=null;
 let onlineSequence=0;
-function render(){clearOnlineSearch();updateWebSearch();const list=matches();$('#count').textContent=favorites.size;$('#result-count').textContent=`${list.length} dinner${list.length===1?'':'s'} to discover`;$('#empty').hidden=!!list.length;$('#empty').textContent=savedOnly&&!favorites.size?'Your recipe collection starts here. Tap the heart on a dinner to save it.':'No recipes match all your ingredients and filters. Try fewer ingredients or reset your filters.';$('#recipes').innerHTML=list.map(r=>`<article class="recipe"><button class="recipe-image" data-open="${r.id}" aria-label="Open ${r.title}"><img src="${photo(r.img)}" alt="${r.title} serving inspiration" loading="lazy"></button><button class="save ${favorites.has(r.id)?'selected':''}" data-save="${r.id}" aria-label="${favorites.has(r.id)?'Unsave':'Save'} ${r.title}" aria-pressed="${favorites.has(r.id)}">${favorites.has(r.id)?'♥':'♡'}</button><div class="recipe-meta"><span>◷ ${r.time} minutes</span><span>· ${r.diet.includes('vegan')?'Plant-based':r.diet.includes('vegetarian')?'Vegetarian':'Everyday favorite'}</span></div><button class="recipe-title" data-open="${r.id}">${r.title}</button><p>${r.desc}</p></article>`).join('')}
+function render(){clearOnlineSearch();updateWebSearch();scheduleWebSearch();const list=matches();$('#count').textContent=favorites.size;$('#result-count').textContent=`${list.length} dinner${list.length===1?'':'s'} to discover`;$('#empty').hidden=!!list.length;$('#empty').textContent=savedOnly&&!favorites.size?'Your recipe collection starts here. Tap the heart on a dinner to save it.':'No recipes match all your ingredients and filters. Try fewer ingredients or reset your filters.';$('#recipes').innerHTML=list.map(r=>`<article class="recipe"><button class="recipe-image" data-open="${r.id}" aria-label="Open ${r.title}"><img src="${photo(r.img)}" alt="${r.title} serving inspiration" loading="lazy"></button><button class="save ${favorites.has(r.id)?'selected':''}" data-save="${r.id}" aria-label="${favorites.has(r.id)?'Unsave':'Save'} ${r.title}" aria-pressed="${favorites.has(r.id)}">${favorites.has(r.id)?'♥':'♡'}</button><div class="recipe-meta"><span>◷ ${r.time} minutes</span><span>· ${r.diet.includes('vegan')?'Plant-based':r.diet.includes('vegetarian')?'Vegetarian':'Everyday favorite'}</span></div><button class="recipe-title" data-open="${r.id}">${r.title}</button><p>${r.desc}</p></article>`).join('')}
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
 function save(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('dinner-saved',JSON.stringify([...favorites]))}catch{toast('Saved for this visit. Browser storage is unavailable.')}render();if(currentRecipe)detail()}
 function quantity(n){return Math.round(n*servings/2*100)/100}
@@ -129,3 +130,56 @@ function setupOnlineSearch(){
   fetch('/api/recipes?status=1').then(r=>r.ok?r.json():null).then(data=>{if(data&&data.enabled)section.hidden=false;}).catch(()=>{});
 }
 setupOnlineSearch();
+
+// Ingredient entry automatically searches the web after a short typing pause.
+function scheduleWebSearch(){
+ clearTimeout(webTimer);webSequence++;if(webAbort)webAbort.abort();webAbort=null;
+ const results=$('#live-web-results'),status=$('#live-web-status');
+ if(!results)return;
+ results.replaceChildren();$('#retry-web').disabled=false;
+ const query=$('#ingredients').value.trim();
+ if(!query){status.textContent='Enter ingredients above to search recipe websites.';return;}
+ if(savedOnly){status.textContent='Switch to Find your dinner to search the web. Saved recipes are filtered below.';return;}
+ if(!webReady){status.textContent='Live web search is being connected. You can browse dinner ideas below or open the web search link.';return;}
+ if(+$('#time').value<99||$('#diet').value!=='all'||mood!=='all'){
+  status.textContent='Choose Any time, Anything goes, and All the good stuff to search the web. Web recipes have unverified time and dietary information.';return;
+ }
+ if(!ingredientTerms(query).length||ingredientTerms(query).length>6||query.length>250){status.textContent='Enter one to six ingredients, separated by commas.';return;}
+ status.textContent='Waiting for you to finish typing…';
+ webTimer=setTimeout(findWebRecipes,1200);
+}
+async function findWebRecipes(){
+ clearTimeout(webTimer);
+ if(!webReady)return;
+ const sequence=++webSequence;if(webAbort)webAbort.abort();webAbort=new AbortController();
+ const status=$('#live-web-status'),button=$('#retry-web'),query=$('#ingredients').value.trim();
+ status.textContent='Searching the web and checking recipe ingredient lists…';button.disabled=true;
+ try{
+  const response=await fetch('/api/web-recipes?'+new URLSearchParams({q:query}),{signal:webAbort.signal});
+  const data=await response.json();if(sequence!==webSequence)return;
+  if(!response.ok)throw new Error(data.error||'Web search is unavailable.');
+  const matches=(data.recipes||[]).filter(r=>matchesIngredients({ingredients:r.ingredients.map(i=>[1,'',i.name])},query));
+  $('#live-web-results').replaceChildren(...matches.map(recipe=>{
+   const card=onlineElement('article');card.className='recipe';
+   const title=onlineElement('h3',recipe.title);title.style.cssText='font:500 1.5rem Georgia,serif;margin:16px 0 10px';card.append(title);
+   card.append(onlineElement('p','All your entered ingredients appear in this recipe’s ingredient list. Additional ingredients may be needed.'));
+   const details=onlineElement('details');details.append(onlineElement('summary','See ingredients'));
+   const list=onlineElement('ul');recipe.ingredients.forEach(i=>list.append(onlineElement('li',i.name)));details.append(list);card.append(details);
+   const link=onlineElement('a','View full recipe at '+recipe.source);link.href=recipe.url;link.target='_blank';link.rel='noopener noreferrer';link.style.cssText='display:inline-block;color:var(--red);margin:16px 0';card.append(link);
+   return card;
+  }));
+  status.textContent=matches.length?`${matches.length} verified ingredient match${matches.length===1?'':'es'} from the web. Cooking time and dietary suitability are unverified.`:'No verified ingredient matches found in the pages checked. Try fewer ingredients or search again.';
+  status.textContent+=' Search covers a limited selection of pages; blocked pages and pages without ingredient data are skipped.';
+ }catch(error){if(sequence===webSequence&&error.name!=='AbortError')status.textContent=error.message||'Web search failed. Please try again.';}
+ finally{if(sequence===webSequence){webAbort=null;button.disabled=false;}}
+}
+function setupWebSearch(){
+ const section=onlineElement('section');section.id='live-web-search';section.style.cssText='margin:28px 0 40px';
+ section.append(onlineElement('h2','Recipes from the web'));
+ const status=onlineElement('p','Connecting web search…');status.id='live-web-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.style.lineHeight='1.6';section.append(status);
+ const button=onlineElement('button','Search again');button.id='retry-web';button.className='text-btn';button.hidden=true;button.onclick=()=>scheduleWebSearch();section.append(button);
+ const results=onlineElement('div');results.id='live-web-results';results.className='recipes';section.append(results);
+ $('#ingredient-help').after(section);
+ fetch('/api/web-recipes?status=1').then(r=>r.ok?r.json():null).then(data=>{webReady=Boolean(data&&data.enabled);button.hidden=!webReady;scheduleWebSearch();}).catch(()=>{webReady=false;scheduleWebSearch();});
+}
+setupWebSearch();
