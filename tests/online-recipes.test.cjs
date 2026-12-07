@@ -6,7 +6,7 @@ function mockProvider(meals){const calls=[];return {calls,fetcher:async url=>{ca
 test('full ingredient lookups reject partial matches and ignore recipe title',async()=>{
  const p=mockProvider([fixture('1','Rice','Eggs'),fixture('2','Rice','Chicken')]);
  const result=await api.searchRecipes('rice, eggs',{key:'test-full',fetcher:p.fetcher});
- assert.deepEqual(result.recipes.map(r=>r.id),['1']);assert.ok(p.calls.some(u=>u.includes('lookup.php')));
+ assert.deepEqual(result.recipes.map(r=>r.id),['1']);assert.ok(p.calls.some(u=>u.includes('lookup.php')));assert.ok(p.calls.every(u=>u.startsWith('https://www.themealdb.com/api/json/v2/')));
  assert.equal(result.recipes[0].time,null);assert.equal(result.recipes[0].diet,null);
 });
 test('online matching handles garbanzo aliases',async()=>{const p=mockProvider([fixture('3','Chickpeas','Rice')]);const r=await api.searchRecipes('garbanzo beans, rice',{key:'test-alias',fetcher:p.fetcher});assert.equal(r.recipes.length,1);});
@@ -18,3 +18,5 @@ test('status reports disabled without a production key; no key is returned',asyn
  const previous=process.env.MEALDB_API_KEY;delete process.env.MEALDB_API_KEY;
  try{let body;const res={setHeader(){},status(code){this.code=code;return this;},json(value){body=value;}};await api({method:'GET',query:{status:'1'}},res);assert.equal(res.code,200);assert.deepEqual(body,{enabled:false});await api({method:'GET',query:{q:'rice'}},res);assert.equal(res.code,503);}finally{if(previous===undefined)delete process.env.MEALDB_API_KEY;else process.env.MEALDB_API_KEY=previous;}
 });
+test('authentication failures are identified without returning provider URLs',async()=>{await assert.rejects(api.searchRecipes('rice',{key:'test-auth',fetcher:async()=>({ok:false,status:403})}),e=>e.code==='provider_auth'&&!e.message.includes('test-auth'));});
+test('non-JSON provider errors are identified without revealing response contents',async()=>{await assert.rejects(api.searchRecipes('rice',{key:'test-format',fetcher:async()=>({ok:true,json:async()=>{throw new Error('private provider response');}})}),e=>e.code==='provider_format'&&!e.message.includes('private'));});
