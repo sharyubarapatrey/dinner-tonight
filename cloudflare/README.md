@@ -1,6 +1,6 @@
 # Dinner Tonight on Cloudflare Pages
 
-[Live site](https://dinner-tonight-kitchen.pages.dev/) · [Recipe archive](https://dinner-tonight-kitchen.pages.dev/archive/) · [Meal plans](https://dinner-tonight-kitchen.pages.dev/meal-plans/)
+[Live site](https://eattonight.pages.dev/) · [Recipe archive](https://eattonight.pages.dev/archive/) · [Meal plans](https://eattonight.pages.dev/meal-plans/)
 
 ## Build and publish
 
