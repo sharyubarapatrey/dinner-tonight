@@ -5,7 +5,7 @@ const featured = JSON.parse(await readFile(new URL(latestEdition, editionRoot), 
 await writeFile(new URL('../dist/featured.mjs', import.meta.url), 'export const recipes = ' + JSON.stringify(featured, null, 2) + ';\n');
 const { dualUnits, escapeHtml, photo, recipeCard, recipePath, recipes } = await import('../dist/recipes.mjs');
 
-const origin = 'https://dinner-tonight-kitchen.pages.dev';
+const origin = 'https://eattonight.pages.dev';
 const siteName = 'Dinner Tonight';
 const heroPhotos = [
   ['photo-1532550907401-a500c9a57435', 'Chicken dinner'],
@@ -41,6 +41,7 @@ function head({ title, description, path, image = heroImage }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 ${meta}
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="${url}">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="/style.css">`;
@@ -57,6 +58,22 @@ function recipeData(recipe, ingredients) {
 }
 
 function editorialPage(metadata, content) {
+  const url = origin + metadata.path;
+  const name = metadata.title.split(' | ')[0];
+  const crumbs = [['Dinner Tonight', '/']];
+  if (metadata.path.startsWith('/recipes/')) crumbs.push(['Recipe archive', '/archive/']);
+  if (metadata.path.startsWith('/meal-plans/20')) crumbs.push(['Weekly meal plans', '/meal-plans/']);
+  if (metadata.path.endsWith('/dense-bean-salad/')) crumbs.push(['Week of ' + metadata.path.split('/')[2], metadata.path.replace('dense-bean-salad/', '')]);
+  crumbs.push([name, metadata.path]);
+  const items = [...new Set(Array.from(content.matchAll(/href="(\/(?:recipes|meal-plans)\/[^"#]+)"/g), m => m[1]))];
+  const page = { '@type': items.length && !metadata.data ? 'CollectionPage' : 'WebPage', url, name,
+    description: metadata.description, isPartOf: { '@type': 'WebSite', name: siteName, url: origin + '/' },
+    breadcrumb: { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name,path],i)=>({
+      '@type':'ListItem', position:i+1, name, item:origin+path })) } };
+  if (metadata.data) page.mainEntity = { ...metadata.data, mainEntityOfPage: url };
+  else if (items.length) page.mainEntity = { '@type':'ItemList', itemListElement:items.map((path,i)=>({
+    '@type':'ListItem', position:i+1, url:origin+path })) };
+  metadata.data = { '@context':'https://schema.org', ...page };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -90,7 +107,7 @@ for (const file of (await readdir(editionsDirectory)).filter(name => /^\d{4}-\d{
   }
 }
 for (const entry of recipes) catalog.set(entry.slug, entry);
-const sidebar = `<aside class="archive-rail" aria-label="Archive and social links"><a href="/meal-plans/">Weekly meal plan</a><a href="/archive/">Recipe archive</a><a class="rail-week" href="/archive/#week-${editions[0].date}">${editions[0].label}</a><a class="rail-social" href="https://www.instagram.com/sharyu.chef/">Instagram</a><a class="rail-social" href="https://substack.com/sharyubarapatrey">Substack</a><a class="rail-social" href="https://dark-pastry-kitchen.pages.dev/">Dark Pastry · Coming soon</a></aside>`;
+const sidebar = `<aside class="archive-rail" aria-label="Archive and social links"><a href="/meal-plans/">Weekly meal plan</a><a href="/archive/">Recipe archive</a><a class="rail-week" href="/archive/#week-${editions[0].date}">${editions[0].label}</a><a class="rail-social" href="https://www.instagram.com/sharyu.chef/">Instagram</a><a class="rail-social" href="https://substack.com/sharyubarapatrey">Substack</a><a class="rail-social" href="https://darkpastry.pages.dev/">Dark Pastry · Coming soon</a></aside>`;
 
 async function writePage(path, markup) {
   const directory = new URL(`../dist${path}`, import.meta.url);
@@ -121,7 +138,12 @@ for (const edition of editions) {
   publisherSections.set(edition.date, `<section class="dinner-guides"><h2>From other kitchens</h2>${lists.join('')}</section>`);
 }
 const home = await readFile(new URL('./home.html', import.meta.url), 'utf8');
-const siteData = { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url: origin + '/' };
+const siteData = { '@context':'https://schema.org', '@graph':[
+  { '@type':'WebSite', '@id':origin+'/#site', name:siteName, url:origin+'/', creator: {"@type": "Person", "name": "Sharyu Barapatrey", "sameAs": ["https://www.instagram.com/sharyu.chef/", "https://substack.com/sharyubarapatrey"]} },
+  { '@type':'CollectionPage', name:'Dinner ideas for two', url:origin+'/', isPartOf:{'@id':origin+'/#site'},
+    dateModified:editions[0].date, mainEntity:{'@type':'ItemList',name:'Dinners for two · '+editions[0].label,
+    itemListElement:recipes.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.title,url:origin+recipePath(r)}))} }
+] };
 await writePage('/', home
   .replaceAll('{{hero-photo}}', heroPhoto)
   .replace('{{hero-alt}}', heroAlt)
@@ -131,6 +153,7 @@ await writePage('/', home
     description: 'Find what to eat tonight with a dinner picker for two. Filter by ingredients, time or diet, browse daily recipes, or plan a week of dinners with one grocery shop.',
     path: '/',
   }) + `\n<script type="application/ld+json">${JSON.stringify(siteData)}</script>`)
+  .replace('<!-- quick-answer -->', [...recipes].sort((a,b)=>a.time-b.time).slice(0,3).map(r => '<li>'+recipeLink(r.id)+' · '+r.time+' minutes. '+escapeHtml(r.desc)+'</li>').join(''))
   .replace('<!-- recipe-count -->', `${recipes.length} dinners to discover`)
   .replace('<!-- recipe-cards -->', recipes.map(recipe =>
     recipeCard(recipe).replace('<button class="save', '<button disabled class="save')).join('\n')));
@@ -146,7 +169,7 @@ for (const recipe of catalog.values()) {
     title: `${recipe.title} Recipe (${recipe.time} Minutes) | Dinner Tonight`,
     description: `Make ${recipe.title.toLowerCase()} for two in ${recipe.time} minutes. ${recipe.desc} See the ingredients and step-by-step directions.`,
     path,
-    data: { ...recipeData(recipe, [...ingredients, "Salt and pepper to taste"]), description: recipe.desc, url: origin + path },
+    data: { ...recipeData(recipe, [...ingredients, "Salt and pepper to taste"]), description: recipe.desc, datePublished: editions.findLast(e => e.entries.some(r => r.slug === recipe.slug))?.date, url: origin + path },
     image,
   }, `<article>
   ${editions.filter(edition => edition.entries.some(entry => entry.slug === recipe.slug)).slice(0, 1).map(edition =>
@@ -216,7 +239,7 @@ for (const file of planFiles) {
   await writePage(saladPath, editorialPage({
     title: salad.title + ' for Two | Dinner Tonight', path: saladPath,
     description: `Make ${salad.title.toLowerCase()} in ${salad.time} minutes. Includes quantities for two and step-by-step directions.`,
-    data: { ...recipeData(salad, salad.ingredients.map(dualUnits)), url: origin + saladPath },
+    data: { ...recipeData(salad, salad.ingredients.map(dualUnits)), description: salad.title + " for two in " + salad.time + " minutes.", datePublished: week, url: origin + saladPath },
   }, `<p><a href="${path}">Week of ${week} meal plan</a></p><h1>${escapeHtml(salad.title)}</h1>${saladBody}`));
   const menu = `<p>${escapeHtml(plan.intro)}</p><ol class="edition-list">${dinners.join('')}</ol>
     <p id="${id}"><a href="${saladPath}">${escapeHtml(salad.title)} recipe</a></p>`;
@@ -230,7 +253,7 @@ await writePage('/archive/', editorialPage({
   title: 'Daily Recipe Archive | Dinner Tonight',
   description: 'Browse daily editions with Dinner Tonight recipes, cooking times, and picks from other kitchens.',
   path: '/archive/',
-}, `<h1>Recipe archive</h1>
+}, `<h1>Recipe archive</h1><p>Browse ${catalog.size} recipes for two by date. Each Dinner Tonight recipe includes quantities, cooking time and steps. Links under “From other kitchens” go to the original publishers.</p>
 <details class="edition-index"><summary>Browse by date</summary><ul>
 ${editions.map(({date, label}) => `<li><a href="#week-${date}">${label}</a></li>`).join('')}
 </ul></details>

@@ -44,3 +44,4 @@
 @media(max-width:700px){.edition-columns{grid-template-columns:1fr;gap:1.5rem}.menu-edition{padding:1.5rem 0}}
 
 .search input{background:transparent;color:var(--ink)}select option{background:var(--paper);color:var(--ink)}
+.dinner-guides li{margin:.7rem 0;line-height:1.6}.dinner-guides h3{margin-top:1.75rem}.dinner-guides p,.dinner-guides ul{max-width:75ch}
