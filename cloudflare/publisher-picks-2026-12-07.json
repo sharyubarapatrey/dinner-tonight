@@ -1,0 +1,40 @@
+{
+  "Love and Lemons": [
+    {
+      "title": "Leftover Mashed Potato Pancakes",
+      "url": "https://www.loveandlemons.com/mashed-potato-pancakes/"
+    },
+    {
+      "title": "Homemade Mac and Cheese",
+      "url": "https://www.loveandlemons.com/mac-and-cheese/"
+    },
+    {
+      "title": "Pastina Soup",
+      "url": "https://www.loveandlemons.com/pastina-soup/"
+    }
+  ],
+  "RecipeTin Eats": [
+    {
+      "title": "Best Ever Roast Beef with Rich Gravy",
+      "url": "https://www.recipetineats.com/best-ever-roast-beef-with-rich-gravy/"
+    }
+  ],
+  "Budget Bytes": [
+    {
+      "title": "Creamy Tomato and Spinach Pasta",
+      "url": "https://www.budgetbytes.com/creamy-tomato-spinach-pasta/"
+    }
+  ],
+  "Half Baked Harvest": [
+    {
+      "title": "One Pot Mustard Chicken and Orzo",
+      "url": "https://www.halfbakedharvest.com/one-pot-mustard-chicken-and-orzo/"
+    }
+  ],
+  "NYT Cooking": [
+    {
+      "title": "Spiced Chickpea Stew With Coconut and Turmeric",
+      "url": "https://cooking.nytimes.com/recipes/1019772-spiced-chickpea-stew-with-coconut-and-turmeric"
+    }
+  ]
+}

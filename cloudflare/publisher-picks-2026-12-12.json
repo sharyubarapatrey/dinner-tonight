@@ -1,0 +1,40 @@
+{
+  "Love and Lemons": [
+    {
+      "title": "Leftover Mashed Potato Pancakes",
+      "url": "https://www.loveandlemons.com/mashed-potato-pancakes/"
+    },
+    {
+      "title": "Homemade Mac and Cheese",
+      "url": "https://www.loveandlemons.com/mac-and-cheese/"
+    },
+    {
+      "title": "Pastina Soup",
+      "url": "https://www.loveandlemons.com/pastina-soup/"
+    }
+  ],
+  "RecipeTin Eats": [
+    {
+      "title": "Best Ever Roast Beef with Rich Gravy",
+      "url": "https://www.recipetineats.com/best-ever-roast-beef-with-rich-gravy/"
+    }
+  ],
+  "Budget Bytes": [
+    {
+      "title": "Chicken Sausage White Bean Skillet",
+      "url": "https://www.budgetbytes.com/chicken-sausage-white-bean-skillet/"
+    }
+  ],
+  "Half Baked Harvest": [
+    {
+      "title": "Crockpot Creamy White Chicken Chili Tortilla Soup",
+      "url": "https://www.halfbakedharvest.com/crockpot-creamy-white-chicken-chili-tortilla-soup/"
+    }
+  ],
+  "NYT Cooking": [
+    {
+      "title": "Red Curry Noodles",
+      "url": "https://cooking.nytimes.com/recipes/790000398-red-curry-noodles"
+    }
+  ]
+}

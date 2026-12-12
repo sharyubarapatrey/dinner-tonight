@@ -1,0 +1,482 @@
+[
+  {
+    "id": "pear-and-sage-pork-medallions",
+    "slug": "pear-and-sage-pork-medallions",
+    "title": "Pear and sage pork medallions",
+    "desc": "A ripe pear softens into a mustard pan sauce while the pork rests.",
+    "time": 25,
+    "mood": [
+      "comfort"
+    ],
+    "diet": [],
+    "img": "photo-1532550907401-a500c9a57435",
+    "ingredients": [
+      [
+        10,
+        "oz",
+        "pork tenderloin"
+      ],
+      [
+        1,
+        "",
+        "pear"
+      ],
+      [
+        1,
+        "tsp",
+        "dried sage"
+      ],
+      [
+        2,
+        "tsp",
+        "Dijon mustard"
+      ],
+      [
+        2,
+        "tsp",
+        "olive oil"
+      ],
+      [
+        2,
+        "cups",
+        "cooked barley"
+      ],
+      [
+        0.5,
+        "cup",
+        "apple juice"
+      ]
+    ],
+    "steps": [
+      "Cut pork into four medallions, flatten slightly and season with sage, salt and pepper. Thinly slice the pear.",
+      "Brown pork in hot oil over medium-high heat, about 3 minutes per side. Lower heat and cook to 145°F. Rest at least 3 minutes.",
+      "Brown pear in the same pan for 2 minutes. Add juice and mustard and simmer until glossy. Warm barley and divide between plates with pork and pears."
+    ]
+  },
+  {
+    "id": "tahini-lime-noodles-with-carrot-ribbons",
+    "slug": "tahini-lime-noodles-with-carrot-ribbons",
+    "title": "Tahini lime noodles with carrot ribbons",
+    "desc": "Warm noodles loosen a nutty lime dressing and soften thin curls of carrot.",
+    "time": 20,
+    "mood": [
+      "quick",
+      "fresh"
+    ],
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "img": "photo-1473093295043-cdd812d0e601",
+    "ingredients": [
+      [
+        6,
+        "oz",
+        "dried rice noodles"
+      ],
+      [
+        2,
+        "",
+        "carrots"
+      ],
+      [
+        3,
+        "tbsp",
+        "tahini"
+      ],
+      [
+        1,
+        "",
+        "lime"
+      ],
+      [
+        1,
+        "tbsp",
+        "soy sauce"
+      ],
+      [
+        1,
+        "tsp",
+        "maple syrup"
+      ],
+      [
+        1,
+        "cup",
+        "shelled frozen edamame"
+      ]
+    ],
+    "steps": [
+      "Shave carrots into ribbons. Cook edamame according to the package. Cook noodles separately according to the package and drain.",
+      "Whisk tahini, lime juice, soy sauce and syrup with warm water a spoonful at a time until pourable.",
+      "Toss hot noodles and edamame with carrots and dressing. Add another splash of water if the noodles clump."
+    ]
+  },
+  {
+    "id": "fennel-and-tomato-cod-skillet",
+    "slug": "fennel-and-tomato-cod-skillet",
+    "title": "Fennel and tomato cod skillet",
+    "desc": "Thin fennel slices soften under the fish in a garlicky tomato broth.",
+    "time": 30,
+    "mood": [
+      "one-pot"
+    ],
+    "diet": [],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        12,
+        "oz",
+        "cod fillets"
+      ],
+      [
+        1,
+        "",
+        "small fennel bulb"
+      ],
+      [
+        2,
+        "",
+        "garlic cloves"
+      ],
+      [
+        1.5,
+        "cups",
+        "crushed tomatoes"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        2,
+        "slices",
+        "crusty bread"
+      ]
+    ],
+    "steps": [
+      "Save the fennel fronds and slice the bulb thinly. Soften fennel in oil over medium heat for 7 minutes, stirring.",
+      "Add minced garlic, stir for 30 seconds, then add tomatoes and a quarter cup of water. Season and simmer for 5 minutes.",
+      "Nestle fish in sauce, cover and gently simmer 6–10 minutes until the thickest part reaches 145°F. Scatter the fronds on top and serve with toasted bread."
+    ]
+  },
+  {
+    "id": "smoky-squash-and-pinto-bean-mash-tostadas",
+    "slug": "smoky-squash-and-pinto-bean-mash-tostadas",
+    "title": "Smoky squash and pinto bean mash tostadas",
+    "desc": "A fork-mashed squash and bean filling holds crunchy cabbage on toasted tortillas.",
+    "time": 25,
+    "mood": [
+      "quick"
+    ],
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        8,
+        "oz",
+        "peeled diced butternut squash"
+      ],
+      [
+        1.5,
+        "cups",
+        "drained pinto beans"
+      ],
+      [
+        1,
+        "tsp",
+        "smoked paprika"
+      ],
+      [
+        2,
+        "tsp",
+        "olive oil"
+      ],
+      [
+        4,
+        "",
+        "corn tortillas"
+      ],
+      [
+        1,
+        "cup",
+        "shredded red cabbage"
+      ],
+      [
+        1,
+        "",
+        "lime"
+      ]
+    ],
+    "steps": [
+      "Cover squash with water and boil until fork tender, about 10–12 minutes. Meanwhile toast tortillas in a dry skillet until crisp.",
+      "Drain squash, reserving a little water. Mash with beans, oil and paprika over medium heat until hot, adding cooking water as needed.",
+      "Scrunch cabbage with lime juice and a pinch of salt. Divide the warm mash among tortillas and pile cabbage on top."
+    ]
+  },
+  {
+    "id": "scallion-chicken-with-blistered-grapes",
+    "slug": "scallion-chicken-with-blistered-grapes",
+    "title": "Scallion chicken with blistered grapes",
+    "desc": "Grapes burst in the skillet and turn a splash of vinegar into a sweet-tart sauce.",
+    "time": 25,
+    "mood": [
+      "quick"
+    ],
+    "diet": [],
+    "img": "photo-1532550907401-a500c9a57435",
+    "ingredients": [
+      [
+        10,
+        "oz",
+        "boneless chicken breast"
+      ],
+      [
+        1,
+        "cup",
+        "seedless red grapes"
+      ],
+      [
+        4,
+        "",
+        "scallions"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        2,
+        "tsp",
+        "red wine vinegar"
+      ],
+      [
+        2,
+        "cups",
+        "cooked rice"
+      ]
+    ],
+    "steps": [
+      "Cut chicken into bite-size pieces and season. Halve grapes and cut scallions into inch-long pieces, keeping white and green ends separate.",
+      "Sear chicken in oil over medium-high heat for 5 minutes. Turn and add grapes and scallion whites. Stir for 4–6 minutes until chicken reaches 165°F.",
+      "Add vinegar and 2 tablespoons water, scraping up browned bits. Fold in scallion greens and spoon over hot rice."
+    ]
+  },
+  {
+    "id": "chickpea-flour-pancakes-with-lemon-spinach",
+    "slug": "chickpea-flour-pancakes-with-lemon-spinach",
+    "title": "Chickpea flour pancakes with lemon spinach",
+    "desc": "Crisp-edged savory pancakes fold around greens and cool lemon yogurt.",
+    "time": 30,
+    "mood": [
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        1,
+        "cup",
+        "chickpea flour"
+      ],
+      [
+        0.75,
+        "cup",
+        "water"
+      ],
+      [
+        0.5,
+        "tsp",
+        "ground cumin"
+      ],
+      [
+        3,
+        "tsp",
+        "olive oil"
+      ],
+      [
+        5,
+        "oz",
+        "baby spinach"
+      ],
+      [
+        0.5,
+        "cup",
+        "plain yogurt"
+      ],
+      [
+        0.5,
+        "",
+        "lemon"
+      ]
+    ],
+    "steps": [
+      "Whisk flour, water, cumin and a pinch of salt into smooth batter. Rest for 10 minutes. Stir lemon zest and a squeeze of juice into yogurt.",
+      "Wilt spinach in a teaspoon of oil and set aside. Heat the remaining oil in batches in a nonstick skillet.",
+      "Pour four small pancakes, spreading each thinly. Cook over medium heat until edges lift, about 3 minutes, then flip and cook another 2 minutes. Fold around spinach and spoon yogurt on top."
+    ]
+  },
+  {
+    "id": "caraway-mushroom-and-potato-soup",
+    "slug": "caraway-mushroom-and-potato-soup",
+    "title": "Caraway mushroom and potato soup",
+    "desc": "Grated potato thickens this caraway-scented soup without cream.",
+    "time": 30,
+    "mood": [
+      "one-pot",
+      "comfort"
+    ],
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        8,
+        "oz",
+        "cremini mushrooms"
+      ],
+      [
+        1,
+        "",
+        "large russet potato"
+      ],
+      [
+        1,
+        "",
+        "small onion"
+      ],
+      [
+        0.5,
+        "tsp",
+        "caraway seeds"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        3,
+        "cups",
+        "vegetable broth"
+      ],
+      [
+        2,
+        "slices",
+        "rye bread"
+      ]
+    ],
+    "steps": [
+      "Slice mushrooms and dice onion. Brown mushrooms in oil over medium-high heat for 6 minutes. Add onion and caraway and stir until fragrant and softened, about 4 minutes.",
+      "Coarsely grate the peeled potato directly into the pot. Add broth and simmer 12–15 minutes, stirring occasionally, until the potato is tender.",
+      "Mash some potato against the side of the pot to thicken. Taste for salt and serve with toasted rye."
+    ]
+  },
+  {
+    "id": "tuna-and-artichoke-lemon-shells",
+    "slug": "tuna-and-artichoke-lemon-shells",
+    "title": "Tuna and artichoke lemon shells",
+    "desc": "Chopped artichokes catch in pasta shells with tuna and crisp breadcrumbs.",
+    "time": 20,
+    "mood": [
+      "quick"
+    ],
+    "diet": [],
+    "img": "photo-1473093295043-cdd812d0e601",
+    "ingredients": [
+      [
+        6,
+        "oz",
+        "small pasta shells"
+      ],
+      [
+        5,
+        "oz",
+        "drained canned tuna"
+      ],
+      [
+        0.75,
+        "cup",
+        "drained marinated artichokes"
+      ],
+      [
+        0.25,
+        "cup",
+        "breadcrumbs"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        0.5,
+        "",
+        "lemon"
+      ]
+    ],
+    "steps": [
+      "Boil shells in salted water until al dente. Reserve half a cup of cooking water before draining.",
+      "Brown crumbs in half the oil in a skillet and set aside. Chop the artichokes and warm in the remaining oil with the tuna.",
+      "Toss in shells, lemon zest and juice. Add enough cooking water to coat the pasta lightly and scatter crumbs over each bowl."
+    ]
+  },
+  {
+    "id": "kimchi-sweet-potato-egg-hash",
+    "slug": "kimchi-sweet-potato-egg-hash",
+    "title": "Kimchi sweet potato egg hash",
+    "desc": "Diced sweet potato browns against the pan before kimchi and eggs go in.",
+    "time": 25,
+    "mood": [
+      "one-pot",
+      "comfort"
+    ],
+    "diet": [],
+    "img": "photo-1603133872878-684f208fb84b",
+    "ingredients": [
+      [
+        12,
+        "oz",
+        "sweet potato"
+      ],
+      [
+        0.5,
+        "cup",
+        "kimchi"
+      ],
+      [
+        4,
+        "",
+        "eggs"
+      ],
+      [
+        2,
+        "tsp",
+        "neutral oil"
+      ],
+      [
+        2,
+        "",
+        "scallions"
+      ],
+      [
+        1,
+        "tsp",
+        "sesame seeds"
+      ]
+    ],
+    "steps": [
+      "Cut sweet potato into half-inch cubes. Heat oil in a lidded skillet, add cubes and 3 tablespoons water, cover and steam 6–8 minutes until just tender.",
+      "Uncover and brown for 4 minutes. Chop kimchi and stir in with sliced scallion whites. Make four wells and crack an egg into each.",
+      "Cover over low heat until whites and yolks are set. Scatter with sesame seeds and sliced scallion greens."
+    ]
+  }
+]

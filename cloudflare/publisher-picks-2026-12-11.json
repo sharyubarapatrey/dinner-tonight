@@ -1,0 +1,40 @@
+{
+  "Love and Lemons": [
+    {
+      "title": "Leftover Mashed Potato Pancakes",
+      "url": "https://www.loveandlemons.com/mashed-potato-pancakes/"
+    },
+    {
+      "title": "Homemade Mac and Cheese",
+      "url": "https://www.loveandlemons.com/mac-and-cheese/"
+    },
+    {
+      "title": "Pastina Soup",
+      "url": "https://www.loveandlemons.com/pastina-soup/"
+    }
+  ],
+  "RecipeTin Eats": [
+    {
+      "title": "Best Ever Roast Beef with Rich Gravy",
+      "url": "https://www.recipetineats.com/best-ever-roast-beef-with-rich-gravy/"
+    }
+  ],
+  "Budget Bytes": [
+    {
+      "title": "Marry Me White Bean Skillet",
+      "url": "https://www.budgetbytes.com/marry-me-white-bean-skillet/"
+    }
+  ],
+  "Half Baked Harvest": [
+    {
+      "title": "Weeknight Sticky Honey Garlic Meatballs",
+      "url": "https://www.halfbakedharvest.com/honey-garlic-meatballs/"
+    }
+  ],
+  "NYT Cooking": [
+    {
+      "title": "Crispy Gnocchi With Burst Tomatoes and Mozzarella",
+      "url": "https://cooking.nytimes.com/recipes/1022024-crispy-gnocchi-with-burst-tomatoes-and-mozzarella"
+    }
+  ]
+}

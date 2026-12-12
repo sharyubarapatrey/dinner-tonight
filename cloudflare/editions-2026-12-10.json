@@ -1,0 +1,516 @@
+[
+  {
+    "id": "dill-pickle-chicken-cutlets",
+    "slug": "dill-pickle-chicken-cutlets",
+    "title": "Dill pickle chicken cutlets",
+    "desc": "Pickle brine loosens a mustard pan sauce for thin chicken cutlets.",
+    "time": 25,
+    "mood": [
+      "quick"
+    ],
+    "diet": [],
+    "img": "photo-1532550907401-a500c9a57435",
+    "ingredients": [
+      [
+        280,
+        "g",
+        "chicken breast"
+      ],
+      [
+        2,
+        "tsp",
+        "olive oil"
+      ],
+      [
+        1,
+        "tsp",
+        "Dijon mustard"
+      ],
+      [
+        2,
+        "tbsp",
+        "dill pickle brine"
+      ],
+      [
+        2,
+        "",
+        "dill pickles"
+      ],
+      [
+        150,
+        "g",
+        "green beans"
+      ],
+      [
+        4,
+        "slices",
+        "sourdough"
+      ]
+    ],
+    "steps": [
+      "Slice the chicken horizontally into thin cutlets. Trim and halve the beans and finely dice the pickles.",
+      "Heat oil in a skillet over medium-high heat. Brown the chicken for 3 minutes per side. Add beans and 3 tablespoons water, cover and cook until the beans are tender and the chicken reaches 165°F in the thickest part.",
+      "Transfer chicken and beans to plates. Whisk the brine and mustard into the pan juices and simmer for a minute. Spoon over the chicken with diced pickles and serve with toasted sourdough."
+    ]
+  },
+  {
+    "id": "black-pepper-udon-with-snap-peas",
+    "slug": "black-pepper-udon-with-snap-peas",
+    "title": "Black pepper udon with snap peas",
+    "desc": "Thick noodles catch a peppery sauce while snap peas stay crisp.",
+    "time": 15,
+    "mood": [
+      "quick"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "img": "photo-1473093295043-cdd812d0e601",
+    "ingredients": [
+      [
+        400,
+        "g",
+        "precooked udon"
+      ],
+      [
+        180,
+        "g",
+        "snap peas"
+      ],
+      [
+        3,
+        "",
+        "scallions"
+      ],
+      [
+        1,
+        "tbsp",
+        "soy sauce"
+      ],
+      [
+        2,
+        "tsp",
+        "rice vinegar"
+      ],
+      [
+        1,
+        "tsp",
+        "maple syrup"
+      ],
+      [
+        0.5,
+        "tsp",
+        "coarsely ground black pepper"
+      ],
+      [
+        1,
+        "tbsp",
+        "neutral oil"
+      ]
+    ],
+    "steps": [
+      "Loosen udon according to the packet and drain. Halve snap peas and slice scallions, keeping green tops separate.",
+      "Mix soy sauce, vinegar, syrup, pepper and 2 tablespoons water. Heat oil in a skillet and sear the peas and scallion whites for 3 minutes.",
+      "Add udon and sauce. Toss over high heat until glossy, about 2 minutes. Finish with scallion greens."
+    ]
+  },
+  {
+    "id": "red-lentil-soup-with-sizzling-mint",
+    "slug": "red-lentil-soup-with-sizzling-mint",
+    "title": "Red lentil soup with sizzling mint",
+    "desc": "Tomato-rich lentils get a spoonful of warm mint oil at the table.",
+    "time": 30,
+    "mood": [
+      "one-pot",
+      "comfort"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        130,
+        "g",
+        "dry red lentils"
+      ],
+      [
+        1,
+        "",
+        "small onion"
+      ],
+      [
+        2,
+        "tbsp",
+        "tomato paste"
+      ],
+      [
+        700,
+        "ml",
+        "vegetable stock"
+      ],
+      [
+        1,
+        "tsp",
+        "ground cumin"
+      ],
+      [
+        1,
+        "tsp",
+        "dried mint"
+      ],
+      [
+        2,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        0.5,
+        "",
+        "lemon"
+      ]
+    ],
+    "steps": [
+      "Dice the onion and soften in a saucepan in half the oil for 5 minutes. Stir in tomato paste and cumin until fragrant.",
+      "Rinse lentils and add with stock. Simmer for 15 to 20 minutes, stirring occasionally, until the lentils collapse.",
+      "Tip the remaining oil into a ladle or small pan, warm gently with the mint for 20 seconds and remove from heat. Brighten the soup with lemon juice and swirl mint oil into each bowl."
+    ]
+  },
+  {
+    "id": "apple-slaw-pork-sandwiches",
+    "slug": "apple-slaw-pork-sandwiches",
+    "title": "Apple slaw pork sandwiches",
+    "desc": "Seared pork, crisp apple and a sharp mustard slaw fill warm rolls.",
+    "time": 25,
+    "mood": [
+      "fresh"
+    ],
+    "diet": [],
+    "img": "photo-1532550907401-a500c9a57435",
+    "ingredients": [
+      [
+        250,
+        "g",
+        "pork tenderloin"
+      ],
+      [
+        1,
+        "",
+        "apple"
+      ],
+      [
+        120,
+        "g",
+        "green cabbage"
+      ],
+      [
+        1,
+        "tbsp",
+        "cider vinegar"
+      ],
+      [
+        2,
+        "tsp",
+        "wholegrain mustard"
+      ],
+      [
+        1,
+        "tbsp",
+        "oil"
+      ],
+      [
+        2,
+        "",
+        "sandwich rolls"
+      ]
+    ],
+    "steps": [
+      "Slice the pork into half-inch medallions. Shred cabbage and cut apple into matchsticks. Toss apple and cabbage with vinegar, mustard and half the oil.",
+      "Sear the pork in the remaining oil over medium-high heat until golden and at least 145°F in the center. Rest 3 minutes.",
+      "Toast the cut rolls in the skillet, pile with pork and slaw and serve extra slaw alongside."
+    ]
+  },
+  {
+    "id": "crisp-polenta-with-garlicky-butter-beans",
+    "slug": "crisp-polenta-with-garlicky-butter-beans",
+    "title": "Crisp polenta with garlicky butter beans",
+    "desc": "Browned polenta rounds sit under a spoonful of saucy beans and chard.",
+    "time": 25,
+    "mood": [
+      "comfort"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        300,
+        "g",
+        "prepared plain polenta"
+      ],
+      [
+        1,
+        "400 g can",
+        "butter beans"
+      ],
+      [
+        150,
+        "g",
+        "chard"
+      ],
+      [
+        2,
+        "cloves",
+        "garlic"
+      ],
+      [
+        2,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        1,
+        "tbsp",
+        "tomato paste"
+      ],
+      [
+        1,
+        "tsp",
+        "red wine vinegar"
+      ]
+    ],
+    "steps": [
+      "Cut polenta into half-inch rounds. Fry in half the oil over medium-high heat until browned, about 4 minutes per side. Divide between plates.",
+      "Chop chard, keeping stems separate. Soften stems in remaining oil for 3 minutes. Stir in minced garlic and tomato paste for 30 seconds.",
+      "Add drained beans, chard leaves and half a cup of water. Simmer until glossy and tender, about 5 minutes. Stir in vinegar and spoon over the polenta."
+    ]
+  },
+  {
+    "id": "shrimp-and-corn-chowder-with-chives",
+    "slug": "shrimp-and-corn-chowder-with-chives",
+    "title": "Shrimp and corn chowder with chives",
+    "desc": "Mashed potato thickens a quick corn chowder finished with tender shrimp.",
+    "time": 35,
+    "mood": [
+      "one-pot",
+      "comfort"
+    ],
+    "diet": [],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        200,
+        "g",
+        "peeled raw shrimp"
+      ],
+      [
+        250,
+        "g",
+        "potato"
+      ],
+      [
+        180,
+        "g",
+        "frozen corn"
+      ],
+      [
+        1,
+        "",
+        "small leek"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        500,
+        "ml",
+        "vegetable stock"
+      ],
+      [
+        80,
+        "ml",
+        "oat milk"
+      ],
+      [
+        2,
+        "tbsp",
+        "chopped chives"
+      ]
+    ],
+    "steps": [
+      "Wash and thinly slice the leek. Soften in oil for 4 minutes. Dice the potato into small cubes and add with stock.",
+      "Simmer covered for 12 to 15 minutes until the potato mashes easily. Crush half the potato against the side of the pan. Stir in corn and oat milk and bring back to a simmer.",
+      "Add shrimp and simmer gently until pearly and opaque throughout, about 3 to 5 minutes. Scatter with chives."
+    ]
+  },
+  {
+    "id": "crispy-gnocchi-with-olives-and-peppers",
+    "slug": "crispy-gnocchi-with-olives-and-peppers",
+    "title": "Crispy gnocchi with olives and peppers",
+    "desc": "Pan-crisped gnocchi with sweet peppers, briny olives and orange zest.",
+    "time": 20,
+    "mood": [
+      "quick",
+      "comfort"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "img": "photo-1473093295043-cdd812d0e601",
+    "ingredients": [
+      [
+        350,
+        "g",
+        "shelf-stable vegan potato gnocchi"
+      ],
+      [
+        1,
+        "",
+        "red bell pepper"
+      ],
+      [
+        40,
+        "g",
+        "pitted green olives"
+      ],
+      [
+        2,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        1,
+        "tsp",
+        "orange zest"
+      ],
+      [
+        2,
+        "tbsp",
+        "parsley"
+      ]
+    ],
+    "steps": [
+      "Slice the pepper thinly and halve the olives. Boil gnocchi according to the packet, drain well and spread on a plate to let steam escape.",
+      "Heat olive oil in a large skillet. Brown the gnocchi over medium-high heat for 5 minutes, turning once. Push to one side and add peppers.",
+      "Cook until the peppers soften, about 4 minutes. Toss in olives, orange zest and chopped parsley and divide between bowls."
+    ]
+  },
+  {
+    "id": "smoky-sardine-and-pepper-toasts",
+    "slug": "smoky-sardine-and-pepper-toasts",
+    "title": "Smoky sardine and pepper toasts",
+    "desc": "Warm sardines and roasted red pepper on crunchy bread with a lemony side salad.",
+    "time": 15,
+    "mood": [
+      "quick",
+      "fresh"
+    ],
+    "diet": [],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        2,
+        "100 g tins",
+        "sardines in olive oil"
+      ],
+      [
+        100,
+        "g",
+        "jarred roasted peppers"
+      ],
+      [
+        4,
+        "slices",
+        "country bread"
+      ],
+      [
+        0.5,
+        "tsp",
+        "smoked paprika"
+      ],
+      [
+        0.5,
+        "",
+        "lemon"
+      ],
+      [
+        80,
+        "g",
+        "arugula"
+      ]
+    ],
+    "steps": [
+      "Toast the bread until the edges are crisp. Reserve a tablespoon of sardine oil and drain the fish.",
+      "Slice peppers and warm in half the reserved oil with paprika for 2 minutes. Lay sardines on top, cover and warm gently for another minute.",
+      "Pile the peppers and sardines on the toast. Squeeze lemon over the fish and toss arugula with remaining oil and lemon juice to serve alongside."
+    ]
+  },
+  {
+    "id": "sesame-broccoli-omelet-rice",
+    "slug": "sesame-broccoli-omelet-rice",
+    "title": "Sesame broccoli omelet rice",
+    "desc": "A scallion omelet cut into ribbons tops hot rice and sesame broccoli.",
+    "time": 20,
+    "mood": [
+      "quick"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "img": "photo-1603133872878-684f208fb84b",
+    "ingredients": [
+      [
+        300,
+        "g",
+        "cooked rice"
+      ],
+      [
+        200,
+        "g",
+        "broccoli"
+      ],
+      [
+        4,
+        "",
+        "eggs"
+      ],
+      [
+        2,
+        "",
+        "scallions"
+      ],
+      [
+        2,
+        "tsp",
+        "sesame oil"
+      ],
+      [
+        2,
+        "tsp",
+        "soy sauce"
+      ],
+      [
+        1,
+        "tsp",
+        "rice vinegar"
+      ],
+      [
+        1,
+        "tsp",
+        "sesame seeds"
+      ]
+    ],
+    "steps": [
+      "Cut broccoli into small florets. Steam in a covered skillet with a splash of water for 4 minutes, then drain. Toss with soy sauce, vinegar and sesame seeds.",
+      "Beat eggs with sliced scallions. Heat the oil in the empty nonstick skillet over medium-low heat. Pour in eggs, lift the edges to let uncooked egg run underneath, then cover briefly until set throughout.",
+      "Reheat cold rice until steaming hot. Slide the omelet onto a board, slice into ribbons and divide over the rice with the broccoli."
+    ]
+  }
+]

@@ -1,0 +1,530 @@
+[
+  {
+    "id": "cider-braised-chicken-and-leeks",
+    "slug": "cider-braised-chicken-and-leeks",
+    "title": "Cider-braised chicken and leeks",
+    "desc": "Apple cider and Dijon turn soft leeks into a spoonable pan sauce.",
+    "time": 30,
+    "mood": [
+      "one-pot",
+      "comfort"
+    ],
+    "diet": [],
+    "img": "photo-1532550907401-a500c9a57435",
+    "ingredients": [
+      [
+        12,
+        "oz",
+        "boneless skinless chicken thighs"
+      ],
+      [
+        1,
+        "",
+        "large leek"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        0.75,
+        "cup",
+        "unsweetened apple cider"
+      ],
+      [
+        2,
+        "tsp",
+        "Dijon mustard"
+      ],
+      [
+        0.5,
+        "tsp",
+        "dried thyme"
+      ],
+      [
+        2,
+        "cups",
+        "cooked brown rice"
+      ]
+    ],
+    "steps": [
+      "Trim the leek, halve it lengthwise, rinse between its layers and slice the white and pale green parts. Pat the chicken dry and season with salt and pepper.",
+      "Heat oil in a skillet over medium-high heat. Brown the thighs for 4 minutes on each side and transfer to a plate. Reduce heat to medium and stir the leek and thyme in the drippings for 4 minutes.",
+      "Add cider and mustard and scrape up the browned bits. Return the chicken and simmer uncovered for 6–10 minutes, until it reaches 165°F and the sauce lightly coats a spoon. Serve over warmed rice."
+    ]
+  },
+  {
+    "id": "ginger-orange-tofu-and-snap-peas",
+    "slug": "ginger-orange-tofu-and-snap-peas",
+    "title": "Ginger-orange tofu and snap peas",
+    "desc": "Crisp tofu and bright snap peas get a glossy orange-ginger coating.",
+    "time": 25,
+    "mood": [
+      "quick",
+      "fresh"
+    ],
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        14,
+        "oz",
+        "firm tofu, drained"
+      ],
+      [
+        6,
+        "oz",
+        "sugar snap peas"
+      ],
+      [
+        1,
+        "tbsp",
+        "cornstarch"
+      ],
+      [
+        1,
+        "tbsp",
+        "neutral oil"
+      ],
+      [
+        1,
+        "",
+        "orange"
+      ],
+      [
+        1,
+        "tbsp",
+        "soy sauce"
+      ],
+      [
+        2,
+        "tsp",
+        "grated fresh ginger"
+      ],
+      [
+        2,
+        "cups",
+        "cooked rice"
+      ]
+    ],
+    "steps": [
+      "Pat the tofu very dry, tear it into bite-size pieces and toss in cornstarch. Trim the snap peas. Juice the orange and mix the juice with soy sauce and ginger.",
+      "Heat oil in a wide skillet over medium-high heat. Brown tofu on several sides, about 8 minutes total. Add the snap peas and stir-fry for 2 minutes.",
+      "Add the orange mixture and toss for 1–2 minutes until glossy. Serve over hot rice."
+    ]
+  },
+  {
+    "id": "paprika-shrimp-with-butter-bean-puree",
+    "slug": "paprika-shrimp-with-butter-bean-puree",
+    "title": "Paprika shrimp with butter bean purée",
+    "desc": "Lemony butter beans give smoky shrimp something creamy to sit on.",
+    "time": 20,
+    "mood": [
+      "quick",
+      "comfort"
+    ],
+    "diet": [],
+    "img": "photo-1559737558-2f5a35f4523b",
+    "ingredients": [
+      [
+        10,
+        "oz",
+        "peeled and deveined shrimp"
+      ],
+      [
+        1.5,
+        "cups",
+        "drained canned butter beans"
+      ],
+      [
+        1,
+        "",
+        "lemon"
+      ],
+      [
+        2,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        1,
+        "tsp",
+        "smoked paprika"
+      ],
+      [
+        2,
+        "",
+        "garlic cloves"
+      ],
+      [
+        2,
+        "slices",
+        "crusty bread"
+      ]
+    ],
+    "steps": [
+      "Warm the beans in a saucepan with a quarter cup of water and one crushed garlic clove for 5 minutes. Mash with half the oil and lemon juice to taste. Add another splash of water if needed.",
+      "Pat the shrimp dry and toss with paprika and a pinch of salt. Sear in the remaining oil over medium-high heat for 1–2 minutes per side. Add the second minced garlic clove in the last 30 seconds. Cook the shrimp until pearly and opaque throughout.",
+      "Divide the mash between two plates, spoon shrimp and pan juices on top and serve with toasted bread and lemon wedges."
+    ]
+  },
+  {
+    "id": "mushroom-barley-skillet-with-horseradish-yogurt",
+    "slug": "mushroom-barley-skillet-with-horseradish-yogurt",
+    "title": "Mushroom barley skillet with horseradish yogurt",
+    "desc": "Browned mushrooms and chewy barley meet a cold, sharp spoonful of yogurt.",
+    "time": 25,
+    "mood": [
+      "one-pot",
+      "comfort"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        10,
+        "oz",
+        "cremini mushrooms"
+      ],
+      [
+        2,
+        "cups",
+        "cooked pearl barley"
+      ],
+      [
+        2,
+        "",
+        "scallions"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        0.5,
+        "cup",
+        "vegetable broth"
+      ],
+      [
+        0.5,
+        "cup",
+        "plain Greek yogurt"
+      ],
+      [
+        2,
+        "tsp",
+        "prepared horseradish"
+      ]
+    ],
+    "steps": [
+      "Slice the mushrooms and scallions. Stir the yogurt and horseradish together and season to taste.",
+      "Heat oil over medium-high heat in a wide skillet. Brown mushrooms for 7–9 minutes, stirring occasionally. Stir in the scallion whites and cook for 1 minute.",
+      "Add barley and broth. Stir until the broth is mostly absorbed and the barley is hot, about 4 minutes. Top with yogurt and scallion greens."
+    ]
+  },
+  {
+    "id": "apricot-mustard-pork-chops-with-cabbage",
+    "slug": "apricot-mustard-pork-chops-with-cabbage",
+    "title": "Apricot mustard pork chops with cabbage",
+    "desc": "A sticky mustard glaze coats juicy chops and lightly charred cabbage.",
+    "time": 30,
+    "mood": [
+      "one-pot",
+      "comfort"
+    ],
+    "diet": [],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        2,
+        "",
+        "boneless pork chops, about 5 oz each"
+      ],
+      [
+        4,
+        "cups",
+        "thinly sliced green cabbage"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        2,
+        "tbsp",
+        "apricot preserves"
+      ],
+      [
+        1,
+        "tbsp",
+        "whole-grain mustard"
+      ],
+      [
+        2,
+        "tsp",
+        "apple cider vinegar"
+      ]
+    ],
+    "steps": [
+      "Pat the chops dry and season with salt and pepper. Stir preserves, mustard and vinegar together with 2 tablespoons of water.",
+      "Heat half the oil in a wide skillet over medium-high heat. Brown chops for about 3–4 minutes per side, then lower the heat and cook to 145°F. Transfer to a plate and rest at least 3 minutes.",
+      "Add the remaining oil and cabbage to the skillet and cook over medium-high heat for 5–7 minutes, stirring occasionally. Stir in the glaze for the last minute. Serve the chops on the cabbage with the pan sauce."
+    ]
+  },
+  {
+    "id": "sweet-potato-and-black-lentil-skillet",
+    "slug": "sweet-potato-and-black-lentil-skillet",
+    "title": "Sweet potato and black lentil skillet",
+    "desc": "Tender sweet potato and earthy lentils get a lift from coriander and lemon.",
+    "time": 30,
+    "mood": [
+      "one-pot",
+      "comfort"
+    ],
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        12,
+        "oz",
+        "sweet potato"
+      ],
+      [
+        1.5,
+        "cups",
+        "cooked black lentils"
+      ],
+      [
+        3,
+        "oz",
+        "baby spinach"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        1,
+        "tsp",
+        "ground coriander"
+      ],
+      [
+        0.5,
+        "tsp",
+        "ground cinnamon"
+      ],
+      [
+        1,
+        "",
+        "lemon"
+      ],
+      [
+        2,
+        "tbsp",
+        "roasted pumpkin seeds"
+      ]
+    ],
+    "steps": [
+      "Dice sweet potato into half-inch pieces. Heat oil over medium heat in a lidded skillet. Stir in the potato, coriander and cinnamon for 1 minute.",
+      "Add a quarter cup of water, cover and cook until just tender, 8–10 minutes. Uncover and let the cubes brown for about 3 minutes.",
+      "Fold in lentils and spinach with a tablespoon of water and cook until hot and wilted. Season with salt and lemon juice, then scatter pumpkin seeds on top."
+    ]
+  },
+  {
+    "id": "broccoli-and-pepperoncini-ricotta-pasta",
+    "slug": "broccoli-and-pepperoncini-ricotta-pasta",
+    "title": "Broccoli and pepperoncini ricotta pasta",
+    "desc": "Chopped pepperoncini cut through creamy ricotta and tender broccoli.",
+    "time": 25,
+    "mood": [
+      "quick",
+      "comfort"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "img": "photo-1473093295043-cdd812d0e601",
+    "ingredients": [
+      [
+        6,
+        "oz",
+        "short pasta"
+      ],
+      [
+        8,
+        "oz",
+        "broccoli florets"
+      ],
+      [
+        0.75,
+        "cup",
+        "whole-milk ricotta"
+      ],
+      [
+        3,
+        "tbsp",
+        "chopped pepperoncini"
+      ],
+      [
+        1,
+        "tbsp",
+        "pepperoncini brine"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        1,
+        "",
+        "garlic clove"
+      ]
+    ],
+    "steps": [
+      "Boil pasta in salted water. Add broccoli during the last 3 minutes and reserve half a cup of cooking water before draining.",
+      "Whisk ricotta, brine and 2 tablespoons of cooking water until smooth. Heat oil in the empty pot over medium-low and stir minced garlic and the chopped peppers for 30 seconds.",
+      "Take the pot off the heat. Add pasta, broccoli and ricotta mixture and toss, loosening with more cooking water as needed. Season with black pepper."
+    ]
+  },
+  {
+    "id": "pickled-onion-and-egg-potato-bowls",
+    "slug": "pickled-onion-and-egg-potato-bowls",
+    "title": "Pickled onion and egg potato bowls",
+    "desc": "Crisp potatoes, tangy red onion and dill make a filling skillet dinner.",
+    "time": 30,
+    "mood": [
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "img": "photo-1603133872878-684f208fb84b",
+    "ingredients": [
+      [
+        12,
+        "oz",
+        "Yukon Gold potatoes"
+      ],
+      [
+        4,
+        "",
+        "eggs"
+      ],
+      [
+        0.5,
+        "",
+        "small red onion"
+      ],
+      [
+        2,
+        "tbsp",
+        "apple cider vinegar"
+      ],
+      [
+        1,
+        "tsp",
+        "sugar"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        2,
+        "tbsp",
+        "chopped fresh dill"
+      ],
+      [
+        2,
+        "tsp",
+        "whole-grain mustard"
+      ]
+    ],
+    "steps": [
+      "Slice the onion thinly and toss with vinegar, sugar and a pinch of salt. Dice potatoes and boil in salted water until just tender, 8–10 minutes. Drain well.",
+      "Brown potatoes in oil in a wide skillet over medium-high heat for 5–7 minutes. Push them to the sides and crack eggs into the center. Cover over low heat and cook until whites and yolks are set.",
+      "Whisk mustard into a spoonful of the onion pickling liquid. Divide potatoes and eggs between bowls and finish with the onions, mustard dressing and dill."
+    ]
+  },
+  {
+    "id": "coconut-carrot-soup-with-crisp-chickpeas",
+    "slug": "coconut-carrot-soup-with-crisp-chickpeas",
+    "title": "Coconut carrot soup with crisp chickpeas",
+    "desc": "A silky carrot broth meets chickpeas browned with cumin.",
+    "time": 30,
+    "mood": [
+      "comfort"
+    ],
+    "diet": [
+      "vegan",
+      "vegetarian"
+    ],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        10,
+        "oz",
+        "carrots"
+      ],
+      [
+        1,
+        "",
+        "small yellow onion"
+      ],
+      [
+        2,
+        "tsp",
+        "grated fresh ginger"
+      ],
+      [
+        1.5,
+        "cups",
+        "vegetable broth"
+      ],
+      [
+        0.75,
+        "cup",
+        "unsweetened coconut milk"
+      ],
+      [
+        1.5,
+        "cups",
+        "drained canned chickpeas"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        1,
+        "tsp",
+        "ground cumin"
+      ],
+      [
+        0.5,
+        "",
+        "lime"
+      ]
+    ],
+    "steps": [
+      "Chop the carrots and onion. Soften the onion in half the oil in a saucepan for 4 minutes. Stir in ginger, carrots and broth and simmer until the carrots are tender, 12–15 minutes.",
+      "Meanwhile pat the chickpeas dry. Heat the remaining oil in a skillet over medium-high heat and brown the chickpeas for 7–9 minutes. Toss with cumin and a pinch of salt.",
+      "Add coconut milk to the soup and blend with an immersion blender. Bring back to a gentle simmer, season with lime juice and salt, and top each bowl with chickpeas."
+    ]
+  }
+]

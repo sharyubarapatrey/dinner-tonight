@@ -1,0 +1,40 @@
+{
+  "Love and Lemons": [
+    {
+      "title": "Leftover Mashed Potato Pancakes",
+      "url": "https://www.loveandlemons.com/mashed-potato-pancakes/"
+    },
+    {
+      "title": "Homemade Mac and Cheese",
+      "url": "https://www.loveandlemons.com/mac-and-cheese/"
+    },
+    {
+      "title": "Pastina Soup",
+      "url": "https://www.loveandlemons.com/pastina-soup/"
+    }
+  ],
+  "RecipeTin Eats": [
+    {
+      "title": "Best Ever Roast Beef with Rich Gravy",
+      "url": "https://www.recipetineats.com/best-ever-roast-beef-with-rich-gravy/"
+    }
+  ],
+  "Budget Bytes": [
+    {
+      "title": "Kielbasa and Cabbage Skillet",
+      "url": "https://www.budgetbytes.com/kielbasa-cabbage-skillet/"
+    }
+  ],
+  "Half Baked Harvest": [
+    {
+      "title": "25 Minute Banh Mi Rice Bowls",
+      "url": "https://www.halfbakedharvest.com/banh-mi-rice-bowls/"
+    }
+  ],
+  "NYT Cooking": [
+    {
+      "title": "Sheet-Pan Baked Feta With Broccolini, Tomatoes and Lemon",
+      "url": "https://cooking.nytimes.com/recipes/1021277-sheet-pan-baked-feta-with-broccolini-tomatoes-and-lemon"
+    }
+  ]
+}

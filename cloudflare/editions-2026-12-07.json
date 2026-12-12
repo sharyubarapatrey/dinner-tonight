@@ -1,0 +1,544 @@
+[
+  {
+    "id": "pasta",
+    "slug": "lemony-basil-pasta",
+    "title": "Lemony basil pasta",
+    "desc": "Bright, buttery, and a little bit of sunshine.",
+    "time": 20,
+    "diet": [
+      "vegetarian"
+    ],
+    "mood": [
+      "quick",
+      "comfort"
+    ],
+    "img": "photo-1473093295043-cdd812d0e601",
+    "ingredients": [
+      [
+        180,
+        "g",
+        "pasta"
+      ],
+      [
+        1,
+        "",
+        "lemon"
+      ],
+      [
+        2,
+        "tbsp",
+        "butter"
+      ],
+      [
+        30,
+        "g",
+        "Parmesan"
+      ],
+      [
+        1,
+        "handful",
+        "basil"
+      ]
+    ],
+    "steps": [
+      "Cook the pasta in well-salted water until al dente. Save a mug of pasta water before draining.",
+      "Melt the butter in a large pan over low heat. Add the lemon zest and a splash of pasta water.",
+      "Toss in the pasta, grated Parmesan and lemon juice to taste. Add pasta water a little at a time until glossy.",
+      "Tear over the basil, season with black pepper, and serve."
+    ]
+  },
+  {
+    "id": "chickpea",
+    "slug": "crispy-chickpea-bowls",
+    "title": "Crispy chickpea bowls",
+    "desc": "Crunchy chickpeas, cool cucumber, creamy tahini.",
+    "time": 30,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "mood": [
+      "fresh"
+    ],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        1,
+        "400g can",
+        "chickpeas, drained"
+      ],
+      [
+        150,
+        "g",
+        "rice"
+      ],
+      [
+        0.5,
+        "",
+        "cucumber"
+      ],
+      [
+        2,
+        "tbsp",
+        "tahini"
+      ],
+      [
+        1,
+        "",
+        "lemon"
+      ],
+      [
+        1,
+        "tsp",
+        "smoked paprika"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ]
+    ],
+    "steps": [
+      "Heat the oven to 220°C / 425°F. Dry the chickpeas well, toss with oil, paprika and salt, then roast for 20–25 minutes until crisp.",
+      "Cook the rice according to the packet. Slice the cucumber.",
+      "Stir the tahini with lemon juice and a little water until pourable. Season to taste.",
+      "Divide the rice and cucumber into bowls, add the chickpeas, and drizzle with tahini dressing."
+    ]
+  },
+  {
+    "id": "tacos",
+    "slug": "smoky-black-bean-tacos",
+    "title": "Smoky black bean tacos",
+    "desc": "Big flavor. Small effort. Extra lime, please.",
+    "time": 20,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "mood": [
+      "quick"
+    ],
+    "img": "photo-1551504734-5ee1c4a1479b",
+    "ingredients": [
+      [
+        1,
+        "400g can",
+        "black beans, drained"
+      ],
+      [
+        6,
+        "",
+        "corn tortillas (gluten-free)"
+      ],
+      [
+        1,
+        "",
+        "avocado"
+      ],
+      [
+        1,
+        "",
+        "lime"
+      ],
+      [
+        1,
+        "tsp",
+        "ground cumin"
+      ],
+      [
+        1,
+        "tsp",
+        "smoked paprika"
+      ],
+      [
+        2,
+        "tbsp",
+        "salsa"
+      ]
+    ],
+    "steps": [
+      "Warm the beans in a pan with cumin, paprika, a splash of water and a pinch of salt for 5–7 minutes. Mash a few beans to thicken.",
+      "Warm the tortillas in a dry frying pan. Slice the avocado.",
+      "Fill tortillas with beans, avocado and salsa. Finish with lime juice."
+    ]
+  },
+  {
+    "id": "salmon",
+    "slug": "miso-salmon-and-greens",
+    "title": "Miso salmon & greens",
+    "desc": "A sticky glaze and a tray full of greens.",
+    "time": 25,
+    "diet": [
+      "gluten-free"
+    ],
+    "mood": [
+      "fresh",
+      "quick"
+    ],
+    "img": "photo-1467003909585-2f8a72700288",
+    "ingredients": [
+      [
+        2,
+        "",
+        "salmon fillets"
+      ],
+      [
+        250,
+        "g",
+        "broccoli"
+      ],
+      [
+        1,
+        "tbsp",
+        "gluten-free white miso"
+      ],
+      [
+        1,
+        "tbsp",
+        "gluten-free tamari"
+      ],
+      [
+        1,
+        "tbsp",
+        "maple syrup"
+      ],
+      [
+        1,
+        "tsp",
+        "olive oil"
+      ]
+    ],
+    "steps": [
+      "Heat the oven to 200°C / 400°F. Toss the broccoli with oil and spread on a lined tray. Roast for 10 minutes.",
+      "Mix miso, tamari and maple syrup. Add the salmon to the tray and spread the glaze over it.",
+      "Roast for 12–15 minutes, until the thickest part of the salmon reaches 63°C / 145°F. Serve with the broccoli."
+    ]
+  },
+  {
+    "id": "curry",
+    "slug": "cozy-coconut-chickpea-curry",
+    "title": "Cozy coconut chickpea curry",
+    "desc": "Your pantry’s answer to a long day.",
+    "time": 30,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "mood": [
+      "comfort",
+      "one-pot"
+    ],
+    "img": "photo-1603894584373-5ac82b2ae398",
+    "ingredients": [
+      [
+        1,
+        "400g can",
+        "chickpeas, drained"
+      ],
+      [
+        1,
+        "400ml can",
+        "coconut milk"
+      ],
+      [
+        1,
+        "",
+        "onion"
+      ],
+      [
+        2,
+        "tbsp",
+        "gluten-free curry paste"
+      ],
+      [
+        100,
+        "g",
+        "spinach"
+      ],
+      [
+        1,
+        "tbsp",
+        "oil"
+      ]
+    ],
+    "steps": [
+      "Dice the onion. Heat oil in a saucepan and cook the onion for 5–7 minutes until soft.",
+      "Stir in the curry paste and cook for a minute. Add the chickpeas and coconut milk.",
+      "Simmer gently for 15 minutes, then stir in the spinach until wilted. Taste and season. Serve as is, or with rice."
+    ]
+  },
+  {
+    "id": "rice",
+    "slug": "garlic-mushroom-fried-rice",
+    "title": "Garlic mushroom fried rice",
+    "desc": "The best thing to happen to leftover rice.",
+    "time": 15,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "mood": [
+      "quick",
+      "one-pot"
+    ],
+    "img": "photo-1603133872878-684f208fb84b",
+    "ingredients": [
+      [
+        300,
+        "g",
+        "cooked, chilled rice"
+      ],
+      [
+        200,
+        "g",
+        "mushrooms"
+      ],
+      [
+        2,
+        "",
+        "eggs"
+      ],
+      [
+        2,
+        "cloves",
+        "garlic"
+      ],
+      [
+        2,
+        "",
+        "spring onions"
+      ],
+      [
+        1,
+        "tbsp",
+        "gluten-free tamari"
+      ],
+      [
+        1,
+        "tbsp",
+        "oil"
+      ]
+    ],
+    "steps": [
+      "Slice the mushrooms and spring onions, and mince the garlic. Heat oil in a large pan over medium-high heat.",
+      "Fry mushrooms for 5–6 minutes until browned. Add garlic and cook for 30 seconds.",
+      "Push mushrooms aside, crack in the eggs and scramble until set. Add chilled rice and stir-fry until steaming hot throughout.",
+      "Add tamari and spring onions, toss, and serve immediately. Use properly refrigerated leftover rice and reheat only once."
+    ]
+  },
+  {
+    "id": "soup",
+    "slug": "tomato-and-white-bean-soup",
+    "title": "Tomato & white bean soup",
+    "desc": "One pot, a good loaf, a very happy evening.",
+    "time": 35,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "mood": [
+      "comfort",
+      "one-pot"
+    ],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        1,
+        "400g can",
+        "white beans, drained"
+      ],
+      [
+        1,
+        "400g can",
+        "chopped tomatoes"
+      ],
+      [
+        1,
+        "",
+        "onion"
+      ],
+      [
+        2,
+        "cloves",
+        "garlic"
+      ],
+      [
+        400,
+        "ml",
+        "gluten-free vegetable stock"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ]
+    ],
+    "steps": [
+      "Chop onion and garlic. Soften onion in oil over medium heat for 7 minutes. Add garlic and cook for a minute.",
+      "Add tomatoes, beans and stock. Bring to a simmer and cook for 20 minutes.",
+      "Mash some beans in the pot for a thicker soup. Taste and season with salt and pepper."
+    ]
+  },
+  {
+    "id": "chicken",
+    "slug": "lemon-chicken-traybake",
+    "title": "Lemon chicken traybake",
+    "desc": "Golden edges, tender potatoes, minimal washing up.",
+    "time": 45,
+    "diet": [
+      "gluten-free"
+    ],
+    "mood": [
+      "comfort"
+    ],
+    "img": "photo-1532550907401-a500c9a57435",
+    "ingredients": [
+      [
+        2,
+        "",
+        "boneless chicken thighs"
+      ],
+      [
+        350,
+        "g",
+        "potatoes"
+      ],
+      [
+        1,
+        "",
+        "lemon"
+      ],
+      [
+        2,
+        "cloves",
+        "garlic"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        1,
+        "tsp",
+        "dried oregano"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 220°C / 425°F. Cut potatoes into small 2cm pieces and toss with oil, oregano and salt on a tray. Roast for 15 minutes.",
+      "Add chicken thighs, crushed garlic and sliced lemon, turning chicken in the tray juices.",
+      "Roast for a further 25 minutes, until potatoes are tender and chicken reaches 74°C / 165°F at the thickest point. Rest for 5 minutes before serving."
+    ]
+  },
+  {
+    "id": "salad",
+    "slug": "mediterranean-crunch-salad",
+    "title": "Mediterranean crunch salad",
+    "desc": "Fresh vegetables, salty feta, a bright lemon finish.",
+    "time": 15,
+    "diet": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "mood": [
+      "fresh",
+      "quick"
+    ],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        1,
+        "",
+        "cucumber"
+      ],
+      [
+        200,
+        "g",
+        "cherry tomatoes"
+      ],
+      [
+        1,
+        "400g can",
+        "chickpeas, drained"
+      ],
+      [
+        80,
+        "g",
+        "feta"
+      ],
+      [
+        1,
+        "",
+        "lemon"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ]
+    ],
+    "steps": [
+      "Chop the cucumber and halve the tomatoes. Rinse and drain the chickpeas.",
+      "Whisk olive oil with lemon juice, salt and pepper to taste.",
+      "Toss vegetables and chickpeas with the dressing, crumble over the feta and serve."
+    ]
+  },
+  {
+    "id": "lemon-white-bean-skillet",
+    "slug": "lemon-white-bean-skillet",
+    "title": "Lemon white bean skillet",
+    "desc": "Creamy white beans with wilted spinach and a bright squeeze of lemon.",
+    "time": 15,
+    "diet": [
+      "vegan",
+      "vegetarian",
+      "gluten-free"
+    ],
+    "mood": [
+      "quick",
+      "one-pot"
+    ],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        1,
+        "400 g can",
+        "white beans, drained"
+      ],
+      [
+        100,
+        "g",
+        "spinach"
+      ],
+      [
+        2,
+        "cloves",
+        "garlic"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        0.5,
+        "",
+        "lemon"
+      ],
+      [
+        100,
+        "ml",
+        "water"
+      ]
+    ],
+    "steps": [
+      "Thinly slice the garlic. Warm the olive oil in a skillet and soften the garlic for one minute.",
+      "Add the beans and water. Mash a quarter of the beans and simmer for five minutes, stirring until creamy.",
+      "Fold in the spinach until wilted. Squeeze in the lemon, season to taste and divide between two bowls."
+    ]
+  }
+]

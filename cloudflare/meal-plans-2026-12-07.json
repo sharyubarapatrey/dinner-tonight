@@ -1,0 +1,19 @@
+{
+  "theme": "One bunch of basil, two cans of beans",
+  "intro": "A lemony start to the week gives way to smoky chickpeas and a skillet supper. Basil, spinach and white beans each earn their place in the basket twice.",
+  "salad": {
+    "title": "Dense bean salad with frizzled capers and basil crumbs",
+    "time": 15,
+    "ingredients": ["1 can each chickpeas and white beans (15 oz each), drained", "½ cucumber, diced", "1 cup halved cherry tomatoes", "1 lemon", "2 tbsp olive oil", "2 tbsp drained capers, patted dry", "½ cup coarse sourdough crumbs", "¼ cup torn basil"],
+    "steps": ["Toss both beans, cucumber and tomatoes with the lemon zest, 2 tablespoons lemon juice and 1 tablespoon oil. Season to taste and let stand while you make the topping.", "Warm the remaining oil in a skillet over medium heat. Fry the capers for 2 minutes, then stir in the crumbs and cook until golden, about 3 minutes.", "Fold the basil into the beans. Divide between two bowls and scatter the crisp caper crumbs over each just before eating."]
+  },
+  "dinners": [
+    ["salad", "Keep the rest of the cucumber whole for the chickpea bowls."],
+    ["lemony-basil-pasta", "Tear the remaining basil over the hot pasta and use another lemon from the same bag."],
+    ["tomato-and-white-bean-soup", "Use half a large onion here and save the other half for curry. Toast leftover sourdough for dipping."],
+    ["cozy-coconut-chickpea-curry", "Use the reserved onion. Set aside some fresh spinach for Sunday’s skillet before adding the rest."],
+    ["paprika-chicken-and-zucchini", "Season the chicken with the same smoked paprika you’ll use for Saturday’s bowls."],
+    ["crispy-chickpea-bowls", "Slice the remaining cucumber and dress the bowls with lemon and tahini."],
+    ["lemon-white-bean-skillet", "Finish the spinach with white beans, garlic and a squeeze of lemon."]
+  ]
+}

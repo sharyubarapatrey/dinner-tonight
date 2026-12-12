@@ -1,0 +1,25 @@
+import { dualUnits, recipeCard, recipePath, photo, recipes } from "./recipes.mjs";
+
+let favorites;try{favorites=new Set(JSON.parse(localStorage.getItem('dinner-saved')||'[]'))}catch{favorites=new Set()}
+let mood='all',savedOnly=false,currentRecipe=null,servings=2;
+const $=s=>document.querySelector(s);
+function matches(){const words=$('#ingredients').value.toLowerCase().split(/[,\s]+/).filter(Boolean);return recipes.filter(r=>(!savedOnly||favorites.has(r.id))&&r.time<=+$('#time').value&&($('#diet').value==='all'||r.diet.includes($('#diet').value))&&(mood==='all'||r.mood.includes(mood))&&words.every(w=>(r.title+' '+r.ingredients.map(i=>i[2]).join(' ')).toLowerCase().includes(w)))}
+function render(){const list=matches();$('#count').textContent=favorites.size;$('#result-count').textContent=`${list.length} dinner${list.length===1?'':'s'} to discover`;$('#empty').hidden=!!list.length;$('#empty').textContent=savedOnly&&!favorites.size?'Your recipe collection starts here. Tap the heart on a dinner to save it.':'No dinners match just yet. Try another ingredient or reset your filters.';$('#recipes').innerHTML=list.map(recipe=>recipeCard(recipe, favorites.has(recipe.id))).join('')}
+
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
+function save(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('dinner-saved',JSON.stringify([...favorites]))}catch{toast('Saved for this visit. Browser storage is unavailable.')}render();if(currentRecipe)detail()}
+function quantity(n){return Math.round(n*servings/2*100)/100}
+function detail() {const r=currentRecipe;$('#recipe-detail').innerHTML=`<img class="detail-img" src="${photo(r.img)}" alt="${r.title} serving inspiration"><div class="detail-body"><div class="eyebrow">${r.time} MINUTES · ${r.diet.join(' · ')||'EVERYDAY FAVORITE'}</div><h2>${r.title}</h2><p>${r.desc}</p><p><a class="text-btn" href="${recipePath(r)}">Open standalone recipe page</a></p><div class="servings"><span>Servings</span><button data-serving="-1" aria-label="Fewer servings" ${servings<=1?'disabled':''}>−</button><b>${servings}</b><button data-serving="1" aria-label="More servings" ${servings>=8?'disabled':''}>+</button><button class="text-btn" data-save="${r.id}" style="width:auto;border:0;border-radius:0;background:none;margin-left:auto">${favorites.has(r.id)?'♥ Saved':'♡ Save recipe'}</button></div><div class="detail-grid"><div><h3>What you’ll need</h3><ul>${r.ingredients.map(([n,u,i])=>`<li>${dualUnits([quantity(n),u,i].filter(part=>part!=='').join(' '))}</li>`).join('')}</ul><p style="font-size:13px">Salt and pepper to taste. Photos are serving inspiration.</p></div><div><h3>Let’s make it</h3><ol>${r.steps.map(s=>`<li>${dualUnits(s)}</li>`).join('')}</ol></div></div></div>`}
+function open(id){currentRecipe=recipes.find(r=>r.id===id);servings=2;detail();$('#recipe-dialog').showModal()}
+document.addEventListener('click',e=>{const op=e.target.closest('[data-open]'),sv=e.target.closest('[data-save]'),sr=e.target.closest('[data-serving]');if(op && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.defaultPrevented){
+  e.preventDefault();
+  open(op.dataset.open);
+}if(sv)save(sv.dataset.save);if(sr){servings=Math.min(8,Math.max(1,servings+ +sr.dataset.serving));detail()}});
+$('#close').onclick=()=>$('#recipe-dialog').close();$('#recipe-dialog').addEventListener('close',()=>{currentRecipe=null});$('#recipe-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()}});
+$('#moods').onclick=e=>{const b=e.target.closest('[data-mood]');if(!b)return;mood=b.dataset.mood;$('#moods').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()};['ingredients','time','diet'].forEach(id=>$('#'+id).addEventListener(id==='ingredients'?'input':'change',render));
+function reset(){mood='all';$('#ingredients').value='';$('#time').value='99';$('#diet').value='all';$('#moods').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.mood==='all'));render()}
+$('#reset').onclick=reset;function view(saved){savedOnly=saved;$('#list-title').textContent=saved?'Your saved recipes':'Find easy dinner recipes';$('#browse').classList.toggle('nav-active',!saved);$('#saved').classList.toggle('nav-active',saved);reset();$('#finder').scrollIntoView({behavior:'smooth'})}$('#saved').onclick=()=>view(true);$('#browse').onclick=()=>view(false);
+let lastPick;$('#surprise').onclick=()=>{let list=matches();if(!list.length){toast('No matches yet. Try resetting your filters.');$('#finder').scrollIntoView();return}if(list.length>1)list=list.filter(r=>r.id!==lastPick);const pick=list[Math.floor(Math.random()*list.length)];lastPick=pick.id;open(pick.id)};document.querySelectorAll('button:disabled, input:disabled, select:disabled').forEach(control => {
+  control.disabled = false;
+});
+render();

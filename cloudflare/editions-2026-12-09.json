@@ -1,0 +1,432 @@
+[
+  {
+    "id": "sesame-pork-lettuce-cups",
+    "slug": "sesame-pork-lettuce-cups",
+    "title": "Sesame pork lettuce cups",
+    "desc": "Savory ginger pork with crisp lettuce and carrots.",
+    "time": 20,
+    "mood": [
+      "quick"
+    ],
+    "diet": [],
+    "img": "photo-1551504734-5ee1c4a1479b",
+    "ingredients": [
+      [
+        250,
+        "g",
+        "ground pork"
+      ],
+      [
+        1,
+        "tsp",
+        "grated ginger"
+      ],
+      [
+        1,
+        "tbsp",
+        "soy sauce"
+      ],
+      [
+        1,
+        "tsp",
+        "sesame oil"
+      ],
+      [
+        1,
+        "",
+        "carrot"
+      ],
+      [
+        8,
+        "",
+        "lettuce leaves"
+      ]
+    ],
+    "steps": [
+      "Grate the carrot and separate the lettuce leaves.",
+      "Heat the oil in a skillet. Brown the pork with the ginger, breaking it up until it reaches 160\u00b0F.",
+      "Stir in the soy sauce. Spoon into the lettuce and top with carrot."
+    ]
+  },
+  {
+    "id": "chili-crisp-peanut-noodles",
+    "slug": "chili-crisp-peanut-noodles",
+    "title": "Chili crisp peanut noodles",
+    "desc": "A tangy peanut sauce coats warm noodles and ribbons of cucumber.",
+    "time": 15,
+    "mood": [
+      "quick"
+    ],
+    "diet": [],
+    "img": "photo-1473093295043-cdd812d0e601",
+    "ingredients": [
+      [
+        180,
+        "g",
+        "wheat noodles"
+      ],
+      [
+        2,
+        "tbsp",
+        "peanut butter"
+      ],
+      [
+        1,
+        "tbsp",
+        "soy sauce"
+      ],
+      [
+        1,
+        "tbsp",
+        "rice vinegar"
+      ],
+      [
+        1,
+        "tsp",
+        "chili crisp"
+      ],
+      [
+        0.5,
+        "",
+        "cucumber"
+      ]
+    ],
+    "steps": [
+      "Cook the noodles according to the packet and reserve a mug of cooking water.",
+      "Whisk peanut butter, soy sauce, vinegar and chili crisp with enough warm cooking water to make a pourable sauce.",
+      "Toss with the drained noodles and thinly sliced cucumber."
+    ]
+  },
+  {
+    "id": "paprika-chicken-and-zucchini",
+    "slug": "paprika-chicken-and-zucchini",
+    "title": "Paprika chicken and zucchini",
+    "desc": "Smoky chicken and browned zucchini share a skillet.",
+    "time": 25,
+    "mood": [
+      "one-pot"
+    ],
+    "diet": [],
+    "img": "photo-1532550907401-a500c9a57435",
+    "ingredients": [
+      [
+        300,
+        "g",
+        "boneless chicken thighs"
+      ],
+      [
+        2,
+        "",
+        "small zucchini"
+      ],
+      [
+        1,
+        "tsp",
+        "smoked paprika"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        0.5,
+        "",
+        "lemon"
+      ]
+    ],
+    "steps": [
+      "Cut the chicken into bite-size pieces and toss with paprika and a pinch of salt.",
+      "Brown in half the oil in a large skillet, turning until cooked through to 165\u00b0F. Transfer to a plate.",
+      "Slice zucchini, add the remaining oil and fry until golden. Return chicken to the pan and finish with lemon juice."
+    ]
+  },
+  {
+    "id": "tomato-eggs-with-toasted-pita",
+    "slug": "tomato-eggs-with-toasted-pita",
+    "title": "Tomato eggs with toasted pita",
+    "desc": "Jammy cumin tomatoes with gently set eggs and toasted pita.",
+    "time": 25,
+    "mood": [
+      "comfort"
+    ],
+    "diet": [
+      "vegetarian"
+    ],
+    "img": "photo-1547592180-85f173990554",
+    "ingredients": [
+      [
+        4,
+        "",
+        "eggs"
+      ],
+      [
+        1,
+        "400 g can",
+        "chopped tomatoes"
+      ],
+      [
+        1,
+        "tsp",
+        "cumin"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        2,
+        "",
+        "pitas"
+      ]
+    ],
+    "steps": [
+      "Heat the oil and cumin for 30 seconds. Add tomatoes and salt and simmer for 10 minutes.",
+      "Make four wells, crack in the eggs, cover and cook until whites and yolks are firm.",
+      "Toast the pitas in a dry pan and use them to scoop up the sauce."
+    ]
+  },
+  {
+    "id": "gingery-tofu-and-cabbage",
+    "slug": "gingery-tofu-and-cabbage",
+    "title": "Gingery tofu and cabbage",
+    "desc": "Golden tofu cubes tossed with tender cabbage and ginger.",
+    "time": 25,
+    "mood": [
+      "one-pot"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "img": "photo-1603133872878-684f208fb84b",
+    "ingredients": [
+      [
+        300,
+        "g",
+        "firm tofu"
+      ],
+      [
+        300,
+        "g",
+        "cabbage"
+      ],
+      [
+        1,
+        "tbsp",
+        "grated ginger"
+      ],
+      [
+        1,
+        "tbsp",
+        "soy sauce"
+      ],
+      [
+        1,
+        "tbsp",
+        "oil"
+      ]
+    ],
+    "steps": [
+      "Pat the tofu dry and cut into cubes. Sear in oil over medium-high heat until browned on two sides.",
+      "Shred cabbage and add with ginger and a splash of water. Cover for three minutes.",
+      "Uncover, add soy sauce and stir until the liquid coats the tofu."
+    ]
+  },
+  {
+    "id": "spinach-pesto-couscous-bowls",
+    "slug": "spinach-pesto-couscous-bowls",
+    "title": "Spinach pesto couscous bowls",
+    "desc": "Fluffy couscous with wilted spinach, pesto and creamy chickpeas.",
+    "time": 15,
+    "mood": [
+      "quick"
+    ],
+    "diet": [],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        120,
+        "g",
+        "instant couscous"
+      ],
+      [
+        1,
+        "400 g can",
+        "chickpeas"
+      ],
+      [
+        75,
+        "g",
+        "spinach"
+      ],
+      [
+        2,
+        "tbsp",
+        "basil pesto"
+      ],
+      [
+        0.5,
+        "",
+        "lemon"
+      ]
+    ],
+    "steps": [
+      "Prepare the couscous according to the packet. Fluff with a fork.",
+      "Drain chickpeas and warm in a pan with a splash of water. Add spinach and stir until wilted.",
+      "Fold into the couscous with pesto and lemon juice."
+    ]
+  },
+  {
+    "id": "sweet-potato-black-bean-hash",
+    "slug": "sweet-potato-black-bean-hash",
+    "title": "Sweet potato black bean hash",
+    "desc": "Crisp-edged sweet potato with cumin, black beans and lime.",
+    "time": 30,
+    "mood": [
+      "one-pot"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "img": "photo-1551504734-5ee1c4a1479b",
+    "ingredients": [
+      [
+        350,
+        "g",
+        "sweet potato"
+      ],
+      [
+        1,
+        "400 g can",
+        "black beans"
+      ],
+      [
+        1,
+        "tsp",
+        "cumin"
+      ],
+      [
+        1,
+        "tbsp",
+        "oil"
+      ],
+      [
+        1,
+        "",
+        "lime"
+      ]
+    ],
+    "steps": [
+      "Dice the sweet potato into small cubes. Heat oil in a skillet and toss in the cubes with salt.",
+      "Add a splash of water, cover and cook until tender, about 12 minutes. Uncover and brown the edges.",
+      "Add cumin and drained beans. Stir until heated through and squeeze lime over each portion."
+    ]
+  },
+  {
+    "id": "lemony-mushroom-orzo",
+    "slug": "lemony-mushroom-orzo",
+    "title": "Lemony mushroom orzo",
+    "desc": "Silky orzo with browned mushrooms and fresh parsley.",
+    "time": 30,
+    "mood": [
+      "comfort"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "img": "photo-1473093295043-cdd812d0e601",
+    "ingredients": [
+      [
+        150,
+        "g",
+        "orzo"
+      ],
+      [
+        200,
+        "g",
+        "mushrooms"
+      ],
+      [
+        500,
+        "ml",
+        "vegetable stock"
+      ],
+      [
+        1,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        0.5,
+        "",
+        "lemon"
+      ],
+      [
+        2,
+        "tbsp",
+        "chopped parsley"
+      ]
+    ],
+    "steps": [
+      "Slice mushrooms and brown in olive oil in a wide pan.",
+      "Stir in orzo and stock. Simmer, stirring often, until orzo is tender, adding water if needed.",
+      "Finish with parsley, lemon zest and juice."
+    ]
+  },
+  {
+    "id": "warm-lentil-and-carrot-salad",
+    "slug": "warm-lentil-and-carrot-salad",
+    "title": "Warm lentil and carrot salad",
+    "desc": "Pan-roasted carrots with lentils and sharp mustard dressing.",
+    "time": 25,
+    "mood": [
+      "fresh"
+    ],
+    "diet": [
+      "vegetarian",
+      "vegan"
+    ],
+    "img": "photo-1512621776951-a57141f2eefd",
+    "ingredients": [
+      [
+        3,
+        "",
+        "carrots"
+      ],
+      [
+        1,
+        "400 g can",
+        "lentils"
+      ],
+      [
+        2,
+        "tsp",
+        "Dijon mustard"
+      ],
+      [
+        1,
+        "tbsp",
+        "red wine vinegar"
+      ],
+      [
+        2,
+        "tbsp",
+        "olive oil"
+      ],
+      [
+        2,
+        "tbsp",
+        "parsley"
+      ]
+    ],
+    "steps": [
+      "Slice carrots thinly and brown in half the oil. Add a splash of water and cover until tender.",
+      "Drain lentils and warm through with the carrots.",
+      "Whisk mustard, vinegar and remaining oil. Toss with the warm lentils and chopped parsley."
+    ]
+  }
+]
